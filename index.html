@@ -1,0 +1,1605 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>오늘의 잠언 — 고민 맞춤 명언·격언·금언 100선</title>
+    <meta name="description" content="지금의 고민을 입력하면 동서양 고전, 경제, 철학, 심리, 문학, 속담 100선에서 맥락에 어울리는 한 문장을 연결해 드립니다." />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #FAF9F6;
+        --surface: #FFFFFF;
+        --ink: #1C1917;
+        --muted: #57534E;
+        --subtle: #78716C;
+        --faint: #A8A29E;
+        --border: #E7E5E4;
+        --border-strong: #D6D3D1;
+        --stone-100: #F5F5F4;
+        --accent: #14532D;
+        --accent-hover: #166534;
+        --font-sans: "Pretendard Variable", Pretendard, "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+        --font-serif: "Noto Serif KR", Georgia, serif;
+      }
+
+      * { box-sizing: border-box; }
+
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        line-height: 1.5;
+      }
+
+      button, input, textarea {
+        font: inherit;
+        color: inherit;
+      }
+
+      button {
+        cursor: pointer;
+        background: none;
+        border: none;
+      }
+
+      button:focus-visible, input:focus-visible, textarea:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .font-editorial {
+        font-family: var(--font-serif);
+      }
+
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+
+      .app-shell {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Top Bar */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: rgba(250, 249, 246, 0.92);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .topbar-inner {
+        max-width: 1152px;
+        margin: 0 auto;
+        padding: 0 20px;
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .brand {
+        font-family: var(--font-serif);
+        font-size: 1.18rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        overflow-x: auto;
+      }
+
+      .nav-btn {
+        min-height: 40px;
+        padding: 6px 2px;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--muted);
+        border-bottom: 2px solid transparent;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: color 0.15s ease, border-color 0.15s ease;
+      }
+
+      .nav-btn:hover { color: var(--ink); }
+
+      .nav-btn.active {
+        color: var(--ink);
+        font-weight: 600;
+        border-bottom-color: var(--accent);
+      }
+
+      .nav-count { color: var(--faint); margin-left: 3px; }
+
+      .btn-primary {
+        min-height: 40px;
+        padding: 8px 16px;
+        border-radius: 8px;
+        background: var(--accent);
+        color: #FFFFFF;
+        font-size: 0.875rem;
+        font-weight: 600;
+        white-space: nowrap;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        transition: background-color 0.15s ease;
+      }
+
+      .btn-primary:hover { background: var(--accent-hover); }
+
+      .btn-secondary {
+        min-height: 40px;
+        padding: 8px 16px;
+        border-radius: 10px;
+        border: 1px solid var(--border-strong);
+        background: var(--surface);
+        color: var(--ink);
+        font-size: 0.875rem;
+        font-weight: 500;
+        white-space: nowrap;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+      }
+
+      .btn-secondary:hover { background: var(--stone-100); }
+
+      .btn-ghost-link {
+        min-height: 40px;
+        padding: 4px 2px;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: var(--accent);
+        white-space: nowrap;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .btn-ghost-link:hover { text-decoration: underline; }
+
+      .btn-ghost-muted {
+        min-height: 40px;
+        padding: 4px 2px;
+        font-size: 0.8125rem;
+        font-weight: 500;
+        color: var(--muted);
+        white-space: nowrap;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .btn-ghost-muted:hover { color: var(--ink); }
+
+      .header-cta { display: none; }
+      @media (min-width: 640px) {
+        .topbar-inner { padding: 0 32px; }
+        .header-cta { display: inline-flex; }
+      }
+
+      /* Main Layout */
+      main {
+        flex: 1;
+        width: 100%;
+        max-width: 1152px;
+        margin: 0 auto;
+        padding: 40px 20px 56px;
+      }
+
+      @media (min-width: 640px) {
+        main { padding: 52px 32px 72px; }
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 36px;
+        align-items: start;
+      }
+
+      @media (min-width: 1024px) {
+        .hero-grid {
+          grid-template-columns: 5fr 7fr;
+          gap: 48px;
+        }
+      }
+
+      .kicker {
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--subtle);
+        margin: 0 0 14px;
+      }
+
+      .hero-title {
+        font-family: var(--font-serif);
+        font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+        font-weight: 600;
+        line-height: 1.32;
+        letter-spacing: -0.02em;
+        margin: 0 0 18px;
+        word-break: keep-all;
+        text-wrap: balance;
+      }
+
+      .hero-desc {
+        font-size: 1rem;
+        line-height: 1.68;
+        color: var(--muted);
+        margin: 0 0 24px;
+        max-width: 440px;
+        word-break: keep-all;
+      }
+
+      .history-box {
+        border-top: 1px solid var(--border);
+        padding-top: 20px;
+        margin-top: 8px;
+      }
+
+      .history-label {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--subtle);
+        margin: 0 0 10px;
+      }
+
+      .history-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .history-item-btn {
+        width: 100%;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 5px 0;
+        text-align: left;
+        font-size: 0.875rem;
+        color: #44403C;
+      }
+
+      .history-item-btn:hover { color: var(--accent); }
+      .history-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .history-date { font-size: 0.75rem; color: var(--faint); flex-shrink: 0; }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 24px;
+      }
+
+      @media (min-width: 640px) {
+        .card-lg { padding: 34px; }
+      }
+
+      .composer-label {
+        display: block;
+        font-size: 0.875rem;
+        font-weight: 600;
+        margin-bottom: 10px;
+      }
+
+      .worry-textarea {
+        width: 100%;
+        min-height: 112px;
+        border-radius: 12px;
+        border: 1px solid var(--border-strong);
+        background: var(--bg);
+        padding: 14px 16px;
+        font-size: 0.95rem;
+        line-height: 1.65;
+        resize: vertical;
+        transition: border-color 0.15s ease, background-color 0.15s ease;
+      }
+
+      .worry-textarea:focus {
+        outline: none;
+        border-color: var(--accent);
+        background: var(--surface);
+      }
+
+      .section-sublabel {
+        display: block;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--subtle);
+        margin-bottom: 8px;
+      }
+
+      .tone-group {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6px;
+        padding: 4px;
+        background: var(--stone-100);
+        border-radius: 12px;
+      }
+
+      @media (min-width: 640px) {
+        .tone-group { grid-template-columns: repeat(4, 1fr); }
+      }
+
+      .seg-btn {
+        min-height: 40px;
+        padding: 8px 12px;
+        border-radius: 8px;
+        font-size: 0.8125rem;
+        font-weight: 500;
+        color: var(--muted);
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 0.15s ease, color 0.15s ease;
+      }
+
+      .seg-btn:hover { color: var(--ink); }
+      .seg-btn.active {
+        background: var(--surface);
+        color: var(--ink);
+        font-weight: 600;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+      }
+
+      .samples-wrap {
+        border-top: 1px solid var(--stone-100);
+        padding-top: 18px;
+        margin-top: 20px;
+      }
+
+      .samples-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      @media (min-width: 640px) {
+        .samples-grid { grid-template-columns: repeat(2, 1fr); }
+      }
+
+      .sample-btn {
+        min-height: 44px;
+        text-align: left;
+        padding: 10px 14px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        font-size: 0.8125rem;
+        line-height: 1.45;
+        color: #44403C;
+        word-break: keep-all;
+        transition: border-color 0.15s ease, background-color 0.15s ease;
+      }
+
+      .sample-btn:hover {
+        border-color: rgba(20, 83, 45, 0.5);
+        background: var(--bg);
+      }
+
+      .composer-footer {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 22px;
+      }
+
+      @media (min-width: 640px) {
+        .composer-footer {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+        }
+      }
+
+      .privacy-note { font-size: 0.75rem; color: var(--subtle); }
+
+      /* Recommendation Result */
+      .result-section {
+        border-top: 1px solid var(--border);
+        padding-top: 44px;
+        margin-top: 52px;
+      }
+
+      .result-header {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin-bottom: 32px;
+      }
+
+      @media (min-width: 768px) {
+        .result-header {
+          flex-direction: row;
+          align-items: flex-end;
+          justify-content: space-between;
+        }
+      }
+
+      .result-title {
+        font-family: var(--font-serif);
+        font-size: clamp(1.45rem, 2.4vw, 1.875rem);
+        font-weight: 600;
+        line-height: 1.38;
+        margin: 6px 0 0;
+        word-break: keep-all;
+        text-wrap: balance;
+      }
+
+      .meta-accent { font-size: 0.75rem; font-weight: 600; color: var(--accent); margin: 0; }
+      .meta-muted { font-size: 0.75rem; color: var(--subtle); margin: 0; }
+
+      .lead-quote {
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        padding: 32px 0;
+        margin: 24px 0;
+        font-family: var(--font-serif);
+        font-size: clamp(1.35rem, 2.3vw, 1.85rem);
+        line-height: 1.62;
+        word-break: keep-all;
+        text-wrap: balance;
+      }
+
+      .author-row {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      @media (min-width: 640px) {
+        .author-row {
+          flex-direction: row;
+          align-items: baseline;
+          justify-content: space-between;
+        }
+      }
+
+      .reason-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 24px;
+        border-top: 1px solid var(--stone-100);
+        padding-top: 20px;
+        margin-top: 20px;
+      }
+
+      @media (min-width: 1024px) {
+        .reason-grid { grid-template-columns: 7fr 5fr; }
+      }
+
+      .reflection-box {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 18px 20px;
+      }
+
+      .cards-grid-2 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      @media (min-width: 768px) {
+        .cards-grid-2 { grid-template-columns: repeat(2, 1fr); }
+      }
+
+      .cards-grid-3 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      @media (min-width: 768px) {
+        .cards-grid-3 { grid-template-columns: repeat(2, 1fr); }
+      }
+
+      @media (min-width: 1024px) {
+        .cards-grid-3 { grid-template-columns: repeat(3, 1fr); }
+      }
+
+      .quote-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 18px;
+      }
+
+      .quote-text-sm {
+        font-family: var(--font-serif);
+        font-size: 1.08rem;
+        line-height: 1.62;
+        margin: 12px 0;
+        word-break: keep-all;
+      }
+
+      .card-divider {
+        border-top: 1px solid var(--stone-100);
+        padding-top: 14px;
+      }
+
+      .card-actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .btn-save-pill {
+        min-height: 40px;
+        padding: 7px 14px;
+        border-radius: 8px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        white-space: nowrap;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .btn-save-pill.saved {
+        background: var(--accent);
+        color: #FFFFFF;
+      }
+
+      .btn-save-pill.unsaved {
+        border: 1px solid var(--border);
+        color: #44403C;
+        background: var(--surface);
+      }
+
+      .btn-save-pill.unsaved:hover { background: var(--stone-100); }
+
+      /* Archive Filters */
+      .section-header {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 24px;
+        margin-bottom: 28px;
+      }
+
+      @media (min-width: 768px) {
+        .section-header {
+          flex-direction: row;
+          align-items: flex-end;
+          justify-content: space-between;
+        }
+      }
+
+      .search-input {
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 16px;
+        border-radius: 12px;
+        border: 1px solid var(--border-strong);
+        background: var(--surface);
+        font-size: 0.875rem;
+      }
+
+      @media (min-width: 768px) {
+        .search-wrap { width: 288px; flex-shrink: 0; }
+      }
+
+      .filter-tray {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 4px;
+        background: var(--stone-100);
+        border-radius: 12px;
+      }
+
+      .filters-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin-bottom: 28px;
+      }
+
+      .filters-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+
+      /* Modal */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        background: rgba(28, 25, 23, 0.5);
+        backdrop-filter: blur(4px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+
+      .modal-panel {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        max-width: 672px;
+        width: 100%;
+        max-height: 90vh;
+        overflow-y: auto;
+        padding: 28px;
+      }
+
+      /* Footer */
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 24px 0;
+        margin-top: 48px;
+      }
+
+      .footer-inner {
+        max-width: 1152px;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 0.75rem;
+        color: var(--subtle);
+      }
+
+      @media (min-width: 640px) {
+        .footer-inner {
+          padding: 0 32px;
+          flex-direction: row;
+        }
+      }
+
+      .toast {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 60;
+        min-width: 240px;
+        max-width: 90vw;
+        background: #1C1917;
+        color: #FFFFFF;
+        text-align: center;
+        font-size: 0.875rem;
+        font-weight: 500;
+        padding: 12px 20px;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.16);
+      }
+
+      .hidden { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <button type="button" id="brandBtn" class="brand">오늘의 잠언</button>
+          <nav class="nav" aria-label="주요 메뉴">
+            <button type="button" class="nav-btn active" data-section="prescribe">고민 맞춤 문장</button>
+            <button type="button" class="nav-btn" data-section="archive">전체 100선</button>
+            <button type="button" class="nav-btn tabular-nums" data-section="saved">
+              저장한 문장 <span class="nav-count" id="savedNavCount">(0)</span>
+            </button>
+          </nav>
+          <button type="button" id="headerResetBtn" class="btn-primary header-cta">새 고민 쓰기</button>
+        </div>
+      </header>
+
+      <main>
+        <!-- Section: Prescribe -->
+        <section id="sectionPrescribe">
+          <div class="hero-grid">
+            <div>
+              <p class="kicker tabular-nums" id="heroCountText">명언 · 격언 · 금언 · 잠언 · 속담 100선</p>
+              <h1 class="hero-title">고민의 결을 따라 건네는 한 문장의 지혜</h1>
+              <p class="hero-desc">
+                지금 마음속에 맴도는 고민을 적어보세요. 동서양 고전부터 철학, 경제, 과학, 문학, 심리, 전통 속담까지 100개의 문장 중에서 오늘 당신에게 꼭 맞는 다섯 문장을 연결해 드립니다.
+              </p>
+              <div id="historyContainer" class="history-box hidden">
+                <p class="history-label">최근 꺼내 본 고민</p>
+                <ul id="historyList" class="history-list"></ul>
+              </div>
+            </div>
+
+            <div>
+              <form id="worryForm" class="card card-lg">
+                <div>
+                  <label for="worryTextarea" class="composer-label">지금 어떤 고민이나 감정이 마음을 누르고 있나요?</label>
+                  <textarea
+                    id="worryTextarea"
+                    class="worry-textarea"
+                    rows="4"
+                    placeholder="예: 남들은 다 잘 나가는 것 같은데 나만 제자리에 멈춰 있는 것 같아 불안하고 조바심이 나요."
+                  ></textarea>
+                </div>
+
+                <div style="margin-top: 20px;">
+                  <span class="section-sublabel">지금 필요한 문장의 온도</span>
+                  <div class="tone-group" id="toneGroup" role="radiogroup" aria-label="문장의 온도 선택"></div>
+                </div>
+
+                <div class="samples-wrap">
+                  <span class="section-sublabel" style="font-weight: 500;">적기 막막할 때는 아래 고민 중 하나를 눌러보세요</span>
+                  <div class="samples-grid" id="samplesGrid"></div>
+                </div>
+
+                <div class="composer-footer">
+                  <span class="privacy-note">입력한 고민은 서버로 전송되지 않고 브라우저에서만 분석됩니다</span>
+                  <button type="submit" class="btn-primary" style="min-height: 48px; padding: 12px 24px; border-radius: 12px; font-size: 0.95rem;">
+                    문장 처방받기 →
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <section id="resultSection" class="result-section hidden" aria-label="고민 맞춤 추천 문장"></section>
+        </section>
+
+        <!-- Section: Archive -->
+        <section id="sectionArchive" class="hidden" aria-label="전체 100선">
+          <div class="section-header">
+            <div>
+              <p class="kicker tabular-nums" id="archiveCountLabel" style="margin-bottom: 8px;">사유의 아카이브 · 총 100선</p>
+              <h1 class="font-editorial" style="font-size: 1.875rem; font-weight: 600; margin: 0 0 8px;">분야별 명언·격언·금언 100선</h1>
+              <p style="font-size: 0.875rem; color: var(--muted); margin: 0;">8개 분야와 5가지 문장 형식, 6개 고민 주제로 100개의 문장을 탐색해 보세요.</p>
+            </div>
+            <div class="search-wrap">
+              <input type="search" id="archiveSearch" class="search-input" placeholder="문장, 인물, 키워드 검색" aria-label="문장 검색" />
+            </div>
+          </div>
+
+          <div class="filters-stack">
+            <div>
+              <span class="section-sublabel">분야</span>
+              <div class="filter-tray" id="categoryFilterTray"></div>
+            </div>
+            <div class="filters-row">
+              <div>
+                <span class="section-sublabel">형식</span>
+                <div class="filter-tray" id="formFilterTray"></div>
+              </div>
+              <div>
+                <span class="section-sublabel">고민 주제</span>
+                <div class="filter-tray" id="themeFilterTray"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="archiveGrid" class="cards-grid-3"></div>
+          <div id="archiveEmpty" class="card hidden" style="padding: 48px; text-align: center;">
+            <p class="font-editorial" style="font-size: 1.125rem; margin: 0 0 8px;">조건에 맞는 문장을 찾지 못했습니다.</p>
+            <p style="font-size: 0.875rem; color: var(--subtle); margin: 0 0 18px;">검색어를 비우거나 필터를 초기화해 보세요.</p>
+            <button type="button" id="resetArchiveFiltersBtn" class="btn-secondary">필터 초기화</button>
+          </div>
+        </section>
+
+        <!-- Section: Saved -->
+        <section id="sectionSaved" class="hidden" aria-label="저장한 문장">
+          <div class="section-header">
+            <div>
+              <p class="kicker tabular-nums" id="savedCountLabel" style="margin-bottom: 8px;">나의 문장집 · 0개 보관 중</p>
+              <h1 class="font-editorial" style="font-size: 1.875rem; font-weight: 600; margin: 0 0 8px;">저장한 문장</h1>
+              <p style="font-size: 0.875rem; color: var(--muted); margin: 0;">마음에 오래 남았던 문장들을 모아두고 필요한 날 꺼내 읽어보세요.</p>
+            </div>
+            <button type="button" id="copyAllSavedBtn" class="btn-secondary hidden">저장한 문장 전체 복사</button>
+          </div>
+
+          <div id="savedGrid" class="cards-grid-2"></div>
+          <div id="savedEmpty" class="card" style="padding: 48px; text-align: center;">
+            <p class="font-editorial" style="font-size: 1.25rem; margin: 0 0 8px;">아직 문장집에 담긴 문장이 없습니다.</p>
+            <p style="font-size: 0.875rem; color: var(--subtle); margin: 0 0 20px;">고민을 입력해 문장을 추천받거나 전체 100선에서 마음에 드는 문장을 저장해 보세요.</p>
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
+              <button type="button" id="savedGoPrescribeBtn" class="btn-primary">고민 적고 문장 받기</button>
+              <button type="button" id="savedGoArchiveBtn" class="btn-secondary">전체 100선 둘러보기</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <div class="footer-inner">
+          <span>오늘의 잠언 · 고민 맞춤 문장 큐레이션</span>
+          <span class="tabular-nums" id="footerCountText">총 100개의 금언·격언·잠언·명언·속담 수록</span>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Modal -->
+    <div id="quoteModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalAuthor">
+      <div class="modal-panel" id="modalPanel"></div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toastEl" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <script>
+      (function () {
+        var QUOTES = [{"id":"q001","text":"우리가 실제 현실보다 상상 속에서 더 자주, 더 오래 고통받는다.","author":"세네카","origin":"로마 스토아 철학자","form":"금언","category":"동서양 고전","theme":"마음·자존감","tone":"전환","commentary":"아직 일어나지 않은 최악의 시나리오를 머릿속에서 미리 겪느라 오늘의 에너지를 소모하고 있음을 짚는 문장입니다. 걱정과 실제 사실을 분리하는 것만으로도 불안의 절반은 가라앉습니다.","reflectionPrompt":"지금 나를 괴롭히는 일 중, 실제로 일어난 사실과 내 상상이 만들어낸 걱정은 어떻게 나뉘나요?","keywords":["불안","걱정","상상","새벽","초조","두려움","고민","생각","긴장","스트레스"],"themeWeights":{"마음·자존감":5,"진로·일":3}},{"id":"q002","text":"우리를 흔드는 것은 사건 자체가 아니라, 그 사건에 대한 우리의 판단이다.","author":"에픽테토스","origin":"고대 그리스 스토아 철학자","form":"잠언","category":"동서양 고전","theme":"마음·자존감","tone":"전환","commentary":"똑같은 거절이나 실수를 겪고도 누군가는 무너지고 누군가는 다시 일어서는 이유는 사건에 붙인 해석 때문입니다. 내 마음을 다치게 하는 해석의 각도를 살짝 틀어볼 수 있게 돕습니다.","reflectionPrompt":"오늘 나를 서운하게 만든 일에 대해, 전혀 다른 해석을 하나만 덧붙여 본다면 무엇일까요?","keywords":["감정","판단","실수","거절","상처","분노","화","마음","통제","시선"],"themeWeights":{"마음·자존감":5,"관계·외로움":3}},{"id":"q003","text":"남이 나를 알아주지 않더라도 서운해하지 않는다면 또한 군자가 아니겠는가.","author":"공자","origin":"《논어》 학이편","form":"잠언","category":"동서양 고전","theme":"관계·외로움","tone":"전환","commentary":"내 노력을 몰라주는 주변 사람들 때문에 억울하고 허탈할 때 중심을 잡아줍니다. 타인의 칭찬이나 인정이라는 외부의 평가가 아니라, 내가 쌓은 실력과 성실함 자체에 뿌리를 내리게 합니다.","reflectionPrompt":"누구의 박수도 없는 자리에서 내가 묵묵히 키워가고 싶은 나만의 역량은 무엇인가요?","keywords":["인정","서운","억울","회사","동료","상사","노력","평가","관계","어른"],"themeWeights":{"관계·외로움":5,"진로·일":4}},{"id":"q004","text":"최고의 선은 물과 같다. 물은 만물을 이롭게 하면서도 다투지 않는다.","author":"노자","origin":"《도덕경》 8장","form":"금언","category":"동서양 고전","theme":"관계·외로움","tone":"위로","commentary":"누구보다 앞서야 한다는 압박과 크고 작은 기싸움에 지쳤을 때 읽어보면 좋습니다. 억지로 힘주어 버티기보다 낮은 자리에서 유연하게 흘러갈 때 오히려 더 멀리 닿을 수 있음을 일깨웁니다.","reflectionPrompt":"지금 내가 굳이 이기려고 힘쓰다가 스스로를 지치게 만들고 있는 다툼은 무엇인가요?","keywords":["경쟁","다툼","유연","여유","스트레스","비교","관계","갈등","내려놓","평온"],"themeWeights":{"관계·외로움":4,"마음·자존감":4}},{"id":"q005","text":"검토되지 않은 삶은 살 가치가 없다.","author":"소크라테스","origin":"플라톤 《소크라테스의 변명》","form":"금언","category":"동서양 고전","theme":"선택·의미","tone":"전환","commentary":"남들이 가는 속도에 맞춰 쉼 없이 달리다 문득 공허해질 때 멈춤 버튼을 눌러주는 한 마디입니다. 바쁨에 쫓기기보다 지금 내가 왜 이 길을 가는지 스스로에게 질문할 용기를 줍니다.","reflectionPrompt":"남들의 기대를 빼고 보았을 때, 내가 진짜로 원해서 선택한 일은 무엇인가요?","keywords":["의미","삶","방황","선택","질문","공허","진로","기준","성찰","방향"],"themeWeights":{"선택·의미":5,"진로·일":3}},{"id":"q006","text":"네 영혼에 평화를 주는 것은 바깥 세상의 소음이 아니라 내면의 성채다.","author":"마르쿠스 아우렐리우스","origin":"《명상록》","form":"잠언","category":"동서양 고전","theme":"마음·자존감","tone":"위로","commentary":"직장과 사회의 소란스러운 요구들 속에서 중심을 잃기 쉬울 때, 언제든 물러나 숨을 고를 수 있는 내면의 피난처가 내 안에 이미 있음을 상기시켜 줍니다.","reflectionPrompt":"세상이 시끄러울수록 내가 조용히 지켜내고 싶은 하루 중 나만의 15분은 언제인가요?","keywords":["평온","마음","불안","소음","스트레스","휴식","내면","중심","명상","지침"],"themeWeights":{"마음·자존감":5,"진로·일":2}},{"id":"q007","text":"바라던 대로 이루어지지 않을 때, 더 좋은 길이 열리려 잠시 돌아가는 것일 수 있다.","author":"장자","origin":"《장자》 외편 사상","form":"잠언","category":"동서양 고전","theme":"선택·의미","tone":"위로","commentary":"계획이 틀어지거나 원하던 시험·이직에서 떨어져 좌절감이 클 때, 좁은 쓸모와 승패의 잣대를 훌쩍 넘어서게 해주는 동양의 지혜입니다.","reflectionPrompt":"예전에 뜻대로 안 되어 속상했지만, 시간이 지나고 보니 오히려 다행이었던 일이 있었나요?","keywords":["실패","낙방","좌절","계획","후회","쓸모","비교","포기","위로","막막"],"themeWeights":{"선택·의미":5,"진로·일":4}},{"id":"q008","text":"우리는 우리가 반복해서 행하는 것들의 총합이다. 탁월함은 행동이 아니라 습관이다.","author":"아리스토텔레스","origin":"《니코마코스 윤리학》 사상","form":"격언","category":"동서양 고전","theme":"진로·일","tone":"실천","commentary":"거창한 한 번의 결심보다 오늘 무심코 반복한 작은 행동이 나를 만든다는 사실을 일깨웁니다. 큰 목표 앞에서 압도될 때 오늘 당장 반복할 수 있는 작은 습관 하나에 집중하게 합니다.","reflectionPrompt":"내가 바라는 모습과 가까워지기 위해 오늘 가볍게 반복할 수 있는 작은 루틴은 무엇인가요?","keywords":["습관","루틴","노력","실행","성실","공부","자기계발","미루","작심삼일","성장"],"themeWeights":{"진로·일":5,"마음·자존감":3}},{"id":"q009","text":"지나간 허물은 탓하지 말고, 앞으로 올 날들을 헤아려 바르게 세우라.","author":"공자","origin":"《논어》 팔일편","form":"잠언","category":"동서양 고전","theme":"선택·의미","tone":"실천","commentary":"이미 지나간 실수와 후회에 발목 잡혀 자책만 반복하고 있을 때 단호하게 시선을 현재와 앞으로 돌려주는 문장입니다. 반성은 앞으로의 방향을 잡기 위해 필요할 뿐입니다.","reflectionPrompt":"과거의 후회를 곱씹는 대신 오늘 새로 고쳐 쓸 수 있는 다음 한 걸음은 무엇인가요?","keywords":["후회","실수","과거","자책","반성","미래","선택","늦었","용서","다시"],"themeWeights":{"선택·의미":5,"마음·자존감":4}},{"id":"q010","text":"하늘이 장차 그 사람에게 큰 책임을 맡기려 할 때는 반드시 먼저 그 마음과 몸을 괴롭게 한다.","author":"맹자","origin":"《맹자》 고자 하편","form":"잠언","category":"동서양 고전","theme":"진로·일","tone":"위로","commentary":"왜 나에게만 이런 시련과 고비가 겹치나 원망스러울 때, 지금 견디고 있는 무게가 나를 더 단단한 그릇으로 빚어내는 과정일 수 있음을 상기시켜 줍니다.","reflectionPrompt":"지금 겪는 어려움 속에서 나도 모르게 단단해지고 있는 힘은 무엇이라고 생각하나요?","keywords":["시련","고통","힘들","책임","포기","도전","슬럼프","인내","버티","성장"],"themeWeights":{"진로·일":4,"선택·의미":4}},{"id":"q011","text":"귀가 얇아 남의 말에 흔들리지 않고, 마음이 고요하면 세상의 파도도 잔잔해진다.","author":"홍자성","origin":"《채근담》","form":"잠언","category":"동서양 고전","theme":"마음·자존감","tone":"위로","commentary":"주변 사람들의 조언, SNS 소식, 온갖 비교에 마음이 소란스러울 때 나만의 고요한 기준을 회복하도록 돕는 동양 처세의 잠언입니다.","reflectionPrompt":"요즘 내 마음을 가장 어지럽히는 바깥의 말들을 잠시 음소거한다면 어떤 소리가 들릴까요?","keywords":["비교","SNS","인스타","눈치","흔들","고요","남들","소문","평판","마음"],"themeWeights":{"마음·자존감":5,"관계·외로움":3}},{"id":"q012","text":"가는 말이 고와야 오는 말이 곱고, 내가 먼저 손을 내밀어야 인연이 깊어진다.","author":"추적","origin":"《명심보감》 언어편 기반","form":"잠언","category":"동서양 고전","theme":"관계·외로움","tone":"실천","commentary":"관계가 서먹해지고 상대가 먼저 다가와 주길 기다리다 더 멀어질 때, 작은 인사 한 마디가 닫힌 문을 여는 열쇠가 됨을 전합니다.","reflectionPrompt":"오랫동안 서먹했던 사람에게 오늘 가볍게 먼저 건넬 수 있는 따뜻한 한 마디는 무엇인가요?","keywords":["관계","말","화해","소통","대화","친구","가족","서운","오해","인연"],"themeWeights":{"관계·외로움":5,"사랑·가족":4}},{"id":"q013","text":"가난은 재물이 적은 데 있지 않고, 만족할 줄 모르는 욕망에 있다.","author":"에피쿠로스","origin":"고대 그리스 철학자","form":"금언","category":"동서양 고전","theme":"돈·현실","tone":"전환","commentary":"남들보다 더 가져야 한다는 결핍감에 쫓기느라 지금 가진 것의 기쁨마저 잃어버렸을 때, ‘충분함’의 기준을 스스로 세우게 하는 철학적 성찰입니다.","reflectionPrompt":"더 갖기 위해 애쓰기 전에, 이미 내 손안에 있어 고마운 것 세 가지를 떠올려 볼까요?","keywords":["돈","가난","결핍","욕망","소비","비교","만족","부자","불안","현실"],"themeWeights":{"돈·현실":5,"마음·자존감":3}},{"id":"q014","text":"진정한 부자는 많이 가진 자가 아니라, 적게 필요로 하는 자다.","author":"디오게네스","origin":"고대 그리스 견유학파 철학자","form":"격언","category":"동서양 고전","theme":"돈·현실","tone":"전환","commentary":"체면과 과시 소비 때문에 늘 생활비와 카드값에 쫓기는 기분이 들 때, 단순한 삶이 주는 압도적인 경제적 자유를 깨닫게 해줍니다.","reflectionPrompt":"체면이나 분위기 때문에 유지하고 있던 지출 중, 덜어내면 마음이 홀가분해질 항목은 무엇인가요?","keywords":["돈","소비","지출","생활비","단순","미니멀","자유","체면","부자","경제"],"themeWeights":{"돈·현실":5,"선택·의미":3}},{"id":"q015","text":"나를 죽이지 못하는 고통은 나를 더욱 강하게 만든다.","author":"프리드리히 니체","origin":"《우상의 황혼》","form":"금언","category":"철학·사유","theme":"선택·의미","tone":"실천","commentary":"뼈아픈 실패나 상실을 겪고 주저앉아 있을 때, 그 고통을 끝내 이겨낸 뒤 내가 어떤 밀도의 사람으로 다시 설 수 있을지 바라보게 하는 강렬한 문장입니다.","reflectionPrompt":"지금 나를 아프게 하는 이 일이 지나가고 나면 내 안에 어떤 단단함이 남게 될까요?","keywords":["고통","시련","실패","회복","상처","포기","용기","버티","이겨내","절망"],"themeWeights":{"선택·의미":4,"마음·자존감":5}},{"id":"q016","text":"왜 살아야 하는지 아는 사람은, 그 어떤 ‘어떻게’도 견뎌낼 수 있다.","author":"프리드리히 니체","origin":"빅터 프랭클 《죽음의 수용소에서》 인용","form":"금언","category":"철학·사유","theme":"선택·의미","tone":"전환","commentary":"당장 눈앞의 방법론과 요령보다 “내가 왜 이 일을 하려 하는가”라는 이유 하나가 분명할 때 비로소 거친 파도를 건널 힘이 생긴다는 진리를 담고 있습니다.","reflectionPrompt":"요즘 내가 감당하고 있는 수고 뒤에 숨어 있는 가장 소중한 ‘왜’는 무엇인가요?","keywords":["의미","목적","왜","삶","방향","공허","버티","가치","진로","인생"],"themeWeights":{"선택·의미":5,"진로·일":4}},{"id":"q017","text":"타인의 시선은 지옥이다. 그러나 나를 규정할 최종 권한은 언제나 나에게 있다.","author":"장 폴 사르트르","origin":"실존주의 사상 기반","form":"격언","category":"철학·사유","theme":"관계·외로움","tone":"전환","commentary":"주변 사람들의 평가와 눈치에 갇혀 내가 어떤 사람인지조차 잊어버릴 때, 내 삶의 의미는 남의 시선이 아니라 나의 선택으로 써 내려가는 것임을 일깨웁니다.","reflectionPrompt":"타인의 시선이 전혀 닿지 않는 무대 위에서라면 오늘 어떤 선택을 내리고 싶나요?","keywords":["시선","눈치","평판","자유","타인","선택","정체성","관계","비교"],"themeWeights":{"관계·외로움":5,"마음·자존감":4}},{"id":"q018","text":"한겨울의 한복판에서도 나는 내 안에 결코 꺾이지 않는 여름이 있음을 깨달았다.","author":"알베르 카뮈","origin":"《티파사로의 귀환》","form":"명언","category":"철학·사유","theme":"마음·자존감","tone":"위로","commentary":"삶의 모든 계절이 얼어붙은 듯 우울하고 고립된 시기를 지날 때도, 내 안에는 여전히 다시 피어날 수 있는 생명력과 온기가 살아 있음을 아름답게 일러줍니다.","reflectionPrompt":"차가운 시간 속에서도 내 마음을 아주 조금씩 데워주는 작은 불씨는 무엇인가요?","keywords":["우울","슬픔","겨울","위로","희망","고독","아픔","이별","좌절","온기"],"themeWeights":{"마음·자존감":5,"사랑·가족":3}},{"id":"q019","text":"세상에서 가장 위대한 일은 자기 자신에게 속할 줄 아는 것이다.","author":"미셸 드 몽테뉴","origin":"《에세》","form":"잠언","category":"철학·사유","theme":"마음·자존감","tone":"위로","commentary":"직장, 가족, 사회적 역할에 내 시간과 마음을 다 내어주고 정작 나 자신으로 머물 틈이 없을 때, 스스로의 가장 좋은 친구가 되어주는 법을 권합니다.","reflectionPrompt":"온갖 역할을 잠시 내려놓고 온전히 나 자신에게 돌아갈 수 있는 나만의 의식은 무엇인가요?","keywords":["나답게","여유","역할","책임","휴식","고독","자존감","중심","일상"],"themeWeights":{"마음·자존감":5,"진로·일":3}},{"id":"q020","text":"울지 말고, 웃지도 말고, 미워하지도 말라. 오직 이해하려고 노력하라.","author":"바뤼흐 스피노자","origin":"《정치론》","form":"금언","category":"철학·사유","theme":"관계·외로움","tone":"전환","commentary":"이해할 수 없는 타인의 행동 때문에 분노가 치밀고 마음이 황폐해질 때, 감정의 소용돌이에서 한 발 물러나 원인과 구조를 차분히 바라보게 해줍니다.","reflectionPrompt":"나를 화나게 만든 상황의 한 걸음 뒤에 숨어 있는 객관적 배경은 무엇일까요?","keywords":["분노","화","미움","이해","갈등","타인","객관","감정","직장","상사"],"themeWeights":{"관계·외로움":5,"마음·자존감":3}},{"id":"q021","text":"내 언어의 한계는 내 세계의 한계를 의미한다.","author":"루트비히 비트겐슈타인","origin":"《논리철학논고》","form":"금언","category":"철학·사유","theme":"마음·자존감","tone":"전환","commentary":"막연한 불안과 답답함에 휩싸여 있을 때, 내 감정을 정확히 문장으로 적어 내려가는 순간 막연한 공포가 다룰 수 있는 구체적인 문제로 바뀜을 시사합니다.","reflectionPrompt":"지금 막연하게 느껴지는 불안을 가장 솔직한 한 문장의 언어로 정리해 본다면 어떻게 적을 수 있을까요?","keywords":["불안","막막","감정","표현","글쓰기","생각","정리","혼란","소통"],"themeWeights":{"마음·자존감":4,"진로·일":3}},{"id":"q022","text":"우리는 남과 똑같아지려 애쓰는 동안 삶의 가장 빛나는 부분을 잃어버린다.","author":"아르투어 쇼펜하우어","origin":"《소품과 부록》 사상","form":"격언","category":"철학·사유","theme":"마음·자존감","tone":"전환","commentary":"남들이 다 가는 안전한 길과 유행을 따라가려다 내 고유한 기질이 시들어버릴 때, 조금 다르고 서툴더라도 나만의 결을 지킬 용기를 줍니다.","reflectionPrompt":"남들과 다르다는 이유로 숨기려 했지만 사실은 나만의 고유함인 특성은 무엇인가요?","keywords":["비교","남들","유행","고유","개성","눈치","외로움","자존감","열등감"],"themeWeights":{"마음·자존감":5,"선택·의미":4}},{"id":"q023","text":"인간은 자신이 무엇이 될 수 있는가보다, 지금 무엇을 선택하는가에 의해 정의된다.","author":"쇠렌 키르케고르","origin":"실존 철학 사상","form":"잠언","category":"철학·사유","theme":"선택·의미","tone":"실천","commentary":"머릿속으로만 수백 가지 가능성을 재며 결정을 미루고 있을 때, 완벽한 조건이 아니라 지금 내리는 작은 결단이 나를 만든다는 사실을 일깨워 줍니다.","reflectionPrompt":"완벽한 타이밍을 기다리느라 보류해 둔 선택 중 오늘 결단할 수 있는 일은 무엇인가요?","keywords":["선택","결정","망설임","미루","고민","후회","실행","미래","변화"],"themeWeights":{"선택·의미":5,"진로·일":3}},{"id":"q024","text":"타인의 시계가 아니라 나의 계절로 살 때 비로소 피어나는 꽃이 있다.","author":"알랭 드 보통","origin":"현대 인문 사유","form":"명언","category":"철학·사유","theme":"마음·자존감","tone":"위로","commentary":"또래 친구들의 취업, 승진, 결혼 소식을 들으며 나만 늦었다는 조바심에 마음이 무너질 때, 사람마다 개화하는 시기가 다름을 부드럽게 일깨웁니다.","reflectionPrompt":"남들의 타임라인을 지우고 본다면, 지금 내 계절에 가장 잘 어울리는 준비는 무엇일까요?","keywords":["조바심","늦었","비교","나이","취업","결혼","속도","불안","친구","박탈감"],"themeWeights":{"마음·자존감":5,"선택·의미":4}},{"id":"q025","text":"쉼은 일의 중지가 아니라, 영혼이 다시 숨을 고르는 가장 능동적인 시간이다.","author":"한병철","origin":"《피로사회》 · 《사물의 소멸》 사유","form":"격언","category":"철학·사유","theme":"진로·일","tone":"위로","commentary":"아무것도 하지 않고 쉬는 시간에조차 죄책감을 느끼며 번아웃으로 치닫는 현대인에게, 진정한 사유와 회복은 멈춤에서 시작됨을 일러줍니다.","reflectionPrompt":"생산성이라는 단어를 완전히 잊고 오늘 온전히 쉬어도 괜찮은 시간은 언제인가요?","keywords":["번아웃","휴식","쉬고","죄책감","피로","무기력","야근","회사","소진"],"themeWeights":{"진로·일":5,"마음·자존감":4}},{"id":"q026","text":"감히 스스로 생각할 용기를 가져라. 그것이 모든 성숙의 시작이다.","author":"이마누엘 칸트","origin":"〈계몽이란 무엇인가〉","form":"금언","category":"철학·사유","theme":"선택·의미","tone":"실천","commentary":"누군가 대신 결정해 주길 바라거나 관성에 기대어 살아갈 때, 내 삶의 주권을 스스로 되찾아 오라는 계몽 철학의 명쾌한 선언입니다.","reflectionPrompt":"주변 의견에 기대지 않고 오직 내 판단과 책임으로 내리고 싶은 결정은 무엇인가요?","keywords":["독립","어른","결정","선택","용기","관성","주체","진로","의지"],"themeWeights":{"선택·의미":5,"진로·일":3}},{"id":"q027","text":"진정한 행복은 과거에 대한 후회도, 미래에 대한 불안도 없는 지금 이 순간에 깃든다.","author":"블레즈 파스칼","origin":"《팡세》 사상","form":"잠언","category":"철학·사유","theme":"마음·자존감","tone":"위로","commentary":"우리는 늘 지나간 어제를 후회하거나 아직 오지 않은 내일을 걱정하느라 정작 오늘을 살지 못합니다. 마음을 현재의 발밑으로 불러오는 지혜를 전합니다.","reflectionPrompt":"지금 바로 눈앞에서 내가 느끼고 감사할 수 있는 감각 하나는 무엇인가요?","keywords":["후회","불안","현재","오늘","과거","미래","걱정","마음","행복"],"themeWeights":{"마음·자존감":5,"선택·의미":4}},{"id":"q028","text":"부가 주는 최고의 배당금은 사치품이 아니라, 내가 원하는 시간에 원하는 일을 선택할 자유다.","author":"모건 하우절","origin":"《돈의 심리학》","form":"명언","category":"경제·일·리더십","theme":"돈·현실","tone":"전환","commentary":"남들에게 보여주기 위한 소비와 수익률 경쟁에 지쳤을 때, 우리가 돈을 모으는 진짜 이유가 삶의 주도권과 자유를 얻기 위함임을 명쾌하게 짚어줍니다.","reflectionPrompt":"남들에게 보이기 위한 지출 대신 내 자유를 늘리기 위해 아껴두고 싶은 자원은 무엇인가요?","keywords":["돈","경제","자유","소비","월급","투자","부자","불안","재테크","선택"],"themeWeights":{"돈·현실":5,"선택·의미":3}},{"id":"q029","text":"남들이 탐욕스러울 때 두려워하고, 남들이 두려워할 때 담대하라.","author":"워런 버핏","origin":"버크셔 해서웨이 주주서한","form":"격언","category":"경제·일·리더십","theme":"돈·현실","tone":"전환","commentary":"시장과 유행의 분위기에 휩쓸려 충동적인 투자나 진로 선택을 하려 할 때, 군중 심리와 거리를 두고 본질적 가치를 살피게 하는 투자 철학의 정수입니다.","reflectionPrompt":"모두가 몰려갈 때 멈춰 서서 본질을 따져보아야 할 결정은 무엇인가요?","keywords":["투자","주식","경제","시장","탐욕","공포","유행","돈","불안","위기"],"themeWeights":{"돈·현실":5,"진로·일":2}},{"id":"q030","text":"작은 돈을 소중히 여기는 태도 속에 큰 자산과 신뢰가 자라나는 법이다.","author":"벤저민 프랭클린","origin":"《가난한 리처드의 연감》 사상","form":"격언","category":"경제·일·리더십","theme":"돈·현실","tone":"실천","commentary":"큰돈을 벌어야만 저축할 수 있다고 미루기보다, 지금 손에 쥔 작은 월급과 일상의 지출을 단정히 관리할 때 경제적 자신감이 붙기 시작함을 전합니다.","reflectionPrompt":"당장 큰 금액이 아니더라도 이번 달부터 꾸준히 지켜보고 싶은 나의 저축 습관은 무엇인가요?","keywords":["저축","돈","월급","소비","지출","종잣돈","경제","관리","습관","재테크"],"themeWeights":{"돈·현실":5,"진로·일":2}},{"id":"q031","text":"시간과 비용을 쓰는 방식이 결국 당신이 무엇을 소중히 여기는지 증명한다.","author":"피터 드러커","origin":"현대 경영학","form":"격언","category":"경제·일·리더십","theme":"진로·일","tone":"실천","commentary":"바쁘게는 살았는데 남는 게 없어 허무할 때, 지난 일주일의 일정표와 가계부를 들여다보며 내 말과 실제 행동이 일치하는지 점검하게 합니다.","reflectionPrompt":"이번 주 내 시간과 돈이 가장 많이 흘러간 곳은 정말 내가 중요하게 여기는 가치와 일치하나요?","keywords":["시간","우선순위","업무","일","경영","관리","계획","돈","집중","성과"],"themeWeights":{"진로·일":5,"돈·현실":4}},{"id":"q032","text":"비판이 두려워 아무것도 하지 않는 사람보다, 경기장 안에서 먼지를 뒤집어쓴 채 도전하는 사람이 낫다.","author":"시어도어 루스벨트","origin":"소르본 연설","form":"명언","category":"경제·일·리더십","theme":"진로·일","tone":"위로","commentary":"실패하면 비웃음당할까 봐 새로운 시도나 이직, 창업을 주저할 때, 방관자의 비평보다 직접 부딪히는 사람의 땀방울이 훨씬 고귀함을 일깨워 줍니다.","reflectionPrompt":"실패할까 봐 구경꾼으로 머물렀던 일 중, 오늘 직접 경기장으로 걸어 들어가고 싶은 도전은 무엇인가요?","keywords":["도전","실패","창업","이직","비판","눈치","용기","시도","사업","커리어"],"themeWeights":{"진로·일":5,"마음·자존감":4}},{"id":"q033","text":"당신이 가장 두려워하는 것은 실패가 아니라, 평생 하고 싶은 일을 시도조차 못 해보는 일이어야 한다.","author":"스티브 잡스","origin":"스탠퍼드 대학 졸업 연설 사상","form":"명언","category":"경제·일·리더십","theme":"진로·일","tone":"전환","commentary":"안정적인 울타리와 가슴 뛰는 진로 사이에서 망설일 때, 지나온 점들이 훗날 반드시 연결된다는 믿음으로 가슴의 목소리를 따르게 합니다.","reflectionPrompt":"만약 5년 뒤 뒤돌아봤을 때 시도하지 않아 가장 아쉬움이 남을 일은 무엇인가요?","keywords":["진로","꿈","이직","퇴사","창업","후회","열정","선택","커리어","두려움"],"themeWeights":{"진로·일":5,"선택·의미":5}},{"id":"q034","text":"투자에서 가장 위험한 네 단어는 “이번엔 다르다”이다.","author":"존 템플턴","origin":"월스트리트 투자 격언","form":"격언","category":"경제·일·리더십","theme":"돈·현실","tone":"전환","commentary":"급등하는 자산이나 남들의 대박 소식에 조급해져 원칙 없는 결정을 내리려 할 때, 역사와 기본기를 다시 돌아보게 만드는 냉철한 경고입니다.","reflectionPrompt":"지금 내 마음이 유독 급해져서 무리한 예외를 허용하려 하는 선택은 없나요?","keywords":["투자","주식","부동산","조급","경제","원칙","손실","위험","돈","시장"],"themeWeights":{"돈·현실":5}},{"id":"q035","text":"인생에서 일어나는 문제의 대부분은 ‘더 똑똑해지지 않아서’가 아니라, 이미 아는 기본을 지키지 않아서 생긴다.","author":"찰리 멍거","origin":"버크셔 해서웨이 부회장 사상","form":"금언","category":"경제·일·리더십","theme":"진로·일","tone":"실천","commentary":"복잡한 비법이나 요행을 찾기보다, 수면, 약속 지키기, 감당할 범위 내에서 쓰기 같은 단순한 기본 원칙이 결국 가장 강력한 경쟁력임을 말해줍니다.","reflectionPrompt":"새로운 비법을 찾기 전에, 내가 이미 알고 있으면서도 소홀히 했던 기본기 하나는 무엇인가요?","keywords":["기본","원칙","투자","경제","실수","습관","커리어","태도","공부","직장"],"themeWeights":{"진로·일":4,"돈·현실":4}},{"id":"q036","text":"내가 할 수 있다고 믿든, 할 수 없다고 믿든, 당신의 생각은 언제나 옳다.","author":"헨리 포드","origin":"포드 모터 창립자","form":"격언","category":"경제·일·리더십","theme":"마음·자존감","tone":"실천","commentary":"시작하기도 전에 스스로 한계를 그어버리고 포기하려 할 때, 나의 신념이 곧 행동의 크기와 결과를 결정한다는 사실을 명쾌하게 보여줍니다.","reflectionPrompt":"“나는 원래 안 돼”라고 미리 선을 그었던 일에 “한 번 해볼까?”라는 질문을 건네보면 어떨까요?","keywords":["자신감","포기","도전","믿음","한계","실행","취업","시험","목표"],"themeWeights":{"마음·자존감":4,"진로·일":4}},{"id":"q037","text":"돈을 잃으면 조금 잃는 것이고, 명예를 잃으면 많이 잃는 것이며, 용기를 잃으면 전부를 잃는 것이다.","author":"서양 격언","origin":"유럽 전통 격언","form":"격언","category":"경제·일·리더십","theme":"돈·현실","tone":"위로","commentary":"금전적 손실이나 사업 실패로 모든 게 끝난 것처럼 절망스러울 때, 다시 일어설 수 있는 용기와 자존감이 남아 있다면 언제든 재기할 수 있음을 격려합니다.","reflectionPrompt":"손실이나 실패가 아프더라도, 내가 끝까지 잃지 않고 지켜낸 나만의 자산은 무엇인가요?","keywords":["손실","빚","실패","사업","돈","재기","용기","좌절","투자","위로"],"themeWeights":{"돈·현실":5,"마음·자존감":4}},{"id":"q038","text":"진정한 리더십은 직함이 아니라, 다른 사람이 더 나은 존재가 되도록 영감을 주는 힘에서 나온다.","author":"존 퀸시 애덤스","origin":"미국 제6대 대통령","form":"명언","category":"경제·일·리더십","theme":"진로·일","tone":"전환","commentary":"직장에서의 역할과 팀워크, 혹은 리더의 자리에서 무게감을 느낄 때, 통제와 지시가 아니라 신뢰와 모범이 사람을 움직임을 알려줍니다.","reflectionPrompt":"함께 일하는 동료나 후배가 내 곁에서 가장 편안함과 신뢰를 느끼는 순간은 언제일까요?","keywords":["리더십","리더","직장","회사","팀","동료","상사","협업","조직","승진"],"themeWeights":{"진로·일":5,"관계·외로움":3}},{"id":"q039","text":"기회는 준비된 마음과 만날 때 비로소 행운이라는 이름으로 불린다.","author":"루이 파스퇴르","origin":"프랑스 미생물학자","form":"격언","category":"경제·일·리더십","theme":"진로·일","tone":"실천","commentary":"당장 눈에 띄는 성과나 기회가 오지 않아 초조할 때, 오늘 묵묵히 쌓아두는 실력이 결국 기회가 왔을 때 나를 붙잡아 줄 닻이 된다는 믿음을 줍니다.","reflectionPrompt":"언젠가 찾아올 좋은 기회를 내 것으로 만들기 위해 오늘 조용히 갈고닦을 실력은 무엇인가요?","keywords":["기회","준비","취업","이직","공부","실력","조급","노력","행운","성장"],"themeWeights":{"진로·일":5,"돈·현실":2}},{"id":"q040","text":"실수를 한 번도 하지 않은 사람은 새로운 시도를 한 번도 해보지 않은 사람이다.","author":"알베르트 아인슈타인","origin":"이론 물리학자","form":"명언","category":"경제·일·리더십","theme":"마음·자존감","tone":"위로","commentary":"업무나 시험에서 저지른 실수 때문에 자책하며 위축될 때, 실수는 무능의 증거가 아니라 새로운 영역을 탐험했다는 흔적임을 일깨워 줍니다.","reflectionPrompt":"최근의 실수 하나를 ‘나의 부족함’ 대신 ‘새로운 시도의 수업료’로 부른다면 무엇을 얻었나요?","keywords":["실수","자책","완벽","도전","직장","신입","시도","두려움","위로"],"themeWeights":{"마음·자존감":5,"진로·일":4}},{"id":"q041","text":"어제와 똑같이 살면서 다른 미래를 기대하는 것은 어리석음의 가장 명확한 징후다.","author":"알베르트 아인슈타인","origin":"과학적 사유 격언","form":"격언","category":"과학·지성","theme":"진로·일","tone":"실천","commentary":"상황이 나아지기를 막연히 바라면서도 일상의 습관이나 환경을 하나도 바꾸지 않고 있을 때, 작은 변수 하나라도 다르게 입력해 보라고 촉구합니다.","reflectionPrompt":"내일의 결과를 바꾸기 위해 오늘 내 하루의 루틴에서 딱 하나 바꿀 수 있는 변수는 무엇인가요?","keywords":["변화","습관","미루","미래","고민","무기력","시작","실행","루틴"],"themeWeights":{"진로·일":4,"선택·의미":4}},{"id":"q042","text":"우주의 광대함에 비추어 보면 우리 모두는 별의 먼지로 만들어진 기적 같은 존재다.","author":"칼 세이건","origin":"《코스모스》","form":"명언","category":"과학·지성","theme":"마음·자존감","tone":"위로","commentary":"내가 너무 하찮고 보잘것없게 느껴져 자존감이 바닥을 칠 때, 수십억 년 우주의 역사가 내 몸속에 깃들어 있다는 과학적 시선으로 경이로움을 선물합니다.","reflectionPrompt":"작은 성적이나 숫자로 내 가치를 매기기 전에, 살아 숨 쉬는 존재 자체의 경이로움을 느껴본 적이 있나요?","keywords":["우주","존재","자존감","초라","작아지","과학","위로","의미","삶"],"themeWeights":{"마음·자존감":5,"선택·의미":5}},{"id":"q043","text":"나는 모르는 것이 많다는 사실을 두려워하지 않는다. 오히려 모르는 것을 알기 위해 묻는 즐거움을 사랑한다.","author":"리처드 파인만","origin":"노벨 물리학상 수상자 사상","form":"명언","category":"과학·지성","theme":"진로·일","tone":"전환","commentary":"잘 모르는 분야를 시작하거나 남들 앞에서 모르는 게 들킬까 봐 주눅 들 때, 무지를 숨기려 애쓰기보다 솔직한 호기심으로 배우는 태도가 진짜 지성임을 보여줍니다.","reflectionPrompt":"아는 척하느라 에너지를 쓰기보다, 오늘 솔직하게 “이건 어떻게 하는 건가요?”라고 물어보고 싶은 일은 무엇인가요?","keywords":["공부","질문","호기심","직장","신입","초보","배움","두려움","자존감"],"themeWeights":{"진로·일":5,"마음·자존감":3}},{"id":"q044","text":"삶에서 두려워할 것은 아무것도 없다. 오직 이해해야 할 것만 있을 뿐이다.","author":"마리 퀴리","origin":"노벨 물리학·화학상 수상자","form":"금언","category":"과학·지성","theme":"마음·자존감","tone":"실천","commentary":"막연한 공포와 미래에 대한 두려움이 앞을 가릴 때, 막연히 겁먹기보다 그 문제의 구조를 찬찬히 들여다보고 파악하면 두려움이 줄어든다는 진리를 전합니다.","reflectionPrompt":"막연하게 두렵기만 했던 문제를 한 단계씩 쪼개어 원인을 살펴본다면 무엇이 보일까요?","keywords":["두려움","공포","불안","문제","해결","과학","미래","용기","이해"],"themeWeights":{"마음·자존감":5,"진로·일":3}},{"id":"q045","text":"살아남는 것은 가장 강한 종도, 가장 똑똑한 종도 아니다. 변화에 가장 잘 적응하는 종이다.","author":"찰스 다윈","origin":"진화론 기반 격언","form":"격언","category":"과학·지성","theme":"진로·일","tone":"전환","commentary":"예상치 못한 환경 변화나 직장의 개편 앞에서 당황스러울 때, 과거의 성공 방식만 고집하기보다 유연하게 모습을 바꾸는 힘이 가장 큰 생존력임을 일깨워 줍니다.","reflectionPrompt":"변화된 현실 속에서 내가 고집을 내려놓고 새롭게 적응해 볼 수 있는 태도는 무엇인가요?","keywords":["변화","적응","유연","이직","위기","경쟁","기술","미래","환경"],"themeWeights":{"진로·일":5,"선택·의미":3}},{"id":"q046","text":"우리는 거인의 어깨 위에 올라서 있기에 더 멀리 볼 수 있었다.","author":"아이작 뉴턴","origin":"로버트 훅에게 보낸 서신","form":"명언","category":"과학·지성","theme":"관계·외로움","tone":"위로","commentary":"혼자 힘으로 모든 것을 해내야 한다는 압박감에 짓눌릴 때, 인류와 내 곁의 수많은 사람들이 쌓아 올린 도움 위에 우리가 서 있음을 겸손하고 따뜻하게 알려줍니다.","reflectionPrompt":"혼자 끙끙 앓기보다 이미 그 길을 걸어본 누군가의 경험이나 책에 기대어 보면 어떨까요?","keywords":["도움","혼자","부담","책임","배움","겸손","감사","연결","선배"],"themeWeights":{"관계·외로움":4,"진로·일":3}},{"id":"q047","text":"세상을 움직이는 최고의 생존 전략은 다정함과 협력이다.","author":"브라이언 헤어","origin":"《다정한 것이 살아남는다》","form":"명언","category":"과학·지성","theme":"관계·외로움","tone":"위로","commentary":"이기적이고 거친 사람만 살아남는 것 같아 회의감이 들 때, 인류 진화의 핵심 무기는 냉혹함이 아니라 공감과 연대였다는 과학적 위로를 건넵니다.","reflectionPrompt":"경쟁이 치열한 환경에서도 내가 지켜내고 싶은 다정한 태도는 무엇인가요?","keywords":["다정","공감","착한","손해","협력","관계","사회","경쟁","위로"],"themeWeights":{"관계·외로움":5,"사랑·가족":3}},{"id":"q048","text":"세상이 끝없이 나빠진다는 과장된 공포를 멈추고, 사실과 데이터를 차분히 확인하라.","author":"한스 로슬링","origin":"《팩트풀니스》","form":"잠언","category":"과학·지성","theme":"마음·자존감","tone":"전환","commentary":"부정적인 뉴스와 극단적인 소문에 압도되어 미래가 암울하게만 느껴질 때, 감정적 선동에서 벗어나 객관적 사실로 마음을 진정시키게 돕습니다.","reflectionPrompt":"오늘 나를 불안하게 만든 소식 중, 실제 데이터와 맥락을 확인해 보면 과장되어 있는 부분은 없을까요?","keywords":["뉴스","불안","공포","데이터","사실","미래","사회","비관","객관"],"themeWeights":{"마음·자존감":4,"돈·현실":3}},{"id":"q049","text":"중요한 것은 질문을 멈추지 않는 것이다. 호기심은 그 자체로 존재할 이유가 있다.","author":"알베르트 아인슈타인","origin":"라이프 매거진 인터뷰","form":"명언","category":"과학·지성","theme":"선택·의미","tone":"위로","commentary":"당장 돈이 되거나 스펙이 되는 일만 좇다 내면이 메말라갈 때, 순수한 호기심과 질문이 삶에 생기를 불어넣어 주는 원천임을 일깨웁니다.","reflectionPrompt":"효율과 성과를 따지지 않고 순수하게 궁금해서 더 알아보고 싶은 주제가 있나요?","keywords":["호기심","질문","배움","취미","지루함","무기력","삶","창작","영감"],"themeWeights":{"선택·의미":4,"진로·일":3}},{"id":"q050","text":"불확실성을 견뎌내는 능력이야말로 성숙한 지성의 가장 확실한 척도다.","author":"존 키츠 / 과학적 회의주의 사상","origin":"네거티브 케이퍼빌리티(소극적 수용력)","form":"격언","category":"과학·지성","theme":"마음·자존감","tone":"전환","commentary":"당장 명확한 답이 나오지 않는 상황을 견디지 못해 성급한 결론을 내리려 할 때, 불확실한 상태를 잠시 그대로 품고 관찰하는 여유를 가르쳐 줍니다.","reflectionPrompt":"성급하게 흑백으로 결론 내리기보다, 조금 더 시간을 두고 지켜보아야 할 일은 무엇인가요?","keywords":["불확실","조급","답답","결론","고민","기다림","여유","막막","불안"],"themeWeights":{"마음·자존감":5,"선택·의미":4}},{"id":"q051","text":"자연은 서두르지 않지만, 결국 모든 것을 이루어낸다.","author":"노자 / 자연 철학 격언","origin":"자연 순환의 이치","form":"잠언","category":"과학·지성","theme":"진로·일","tone":"위로","commentary":"당장 눈에 보이는 성과가 없어 조급하고 초조할 때, 씨앗이 싹트고 나무가 자라는 데도 각자의 시간이 필요함을 자연의 속도로 일깨웁니다.","reflectionPrompt":"조급함을 내려놓고 묵묵히 물을 주며 기다려 주어야 할 나만의 씨앗은 무엇인가요?","keywords":["조급","속도","기다림","성과","노력","자연","성장","시간","위로"],"themeWeights":{"진로·일":4,"마음·자존감":4}},{"id":"q052","text":"별은 가장 어두운 밤이 되어야 비로소 제 모습을 드러낸다.","author":"찰스 오스틴 비어드","origin":"미국 역사학자","form":"격언","category":"과학·지성","theme":"선택·의미","tone":"위로","commentary":"모든 것이 막히고 캄캄한 터널을 지나는 듯할 때, 오히려 그 어둠 덕분에 평소에는 보이지 않던 진짜 소중한 가치와 빛이 보이기 시작한다는 위로를 건넵니다.","reflectionPrompt":"가장 힘들었던 시기에 오히려 선명하게 보였던 내 곁의 소중한 빛은 무엇이었나요?","keywords":["어둠","절망","우울","힘들","시련","희망","위로","가치","밤"],"themeWeights":{"선택·의미":4,"마음·자존감":5}},{"id":"q053","text":"새는 알에서 나오려고 투쟁한다. 알은 세계다. 태어나려는 자는 하나의 세계를 깨뜨려야 한다.","author":"헤르만 헤세","origin":"《데미안》","form":"명언","category":"문학·예술","theme":"선택·의미","tone":"전환","commentary":"지금의 안전하고 익숙한 틀이 갑갑하게 느껴지지만 바깥으로 나갈 용기가 나지 않을 때, 성장의 진통은 새로운 세계로 태어나기 위한 당연한 과정임을 말해줍니다.","reflectionPrompt":"익숙하지만 나를 가두고 있는 낡은 알을 깨고 나아간다면 어떤 세상이 열릴까요?","keywords":["방황","껍질","변화","용기","독립","성장","진로","틀","새로운"],"themeWeights":{"선택·의미":5,"진로·일":4}},{"id":"q054","text":"가장 중요한 것은 눈에 보이지 않아. 네 장미꽃을 소중하게 만든 건 네가 그 꽃에 들인 시간이야.","author":"앙투안 드 생텍쥐페리","origin":"《어린 왕자》","form":"명언","category":"문학·예술","theme":"사랑·가족","tone":"위로","commentary":"숫자나 성과, 겉으로 보이는 조건만으로 관계와 삶을 재단하다 공허해질 때, 마음과 시간을 들여 가꾼 인연의 진짜 가치를 되살려 줍니다.","reflectionPrompt":"요즘 바쁘다는 이유로 마음을 쏟지 못했던 나만의 소중한 ‘장미’는 누구인가요?","keywords":["사랑","관계","본질","시간","가족","연인","친구","공허","소중"],"themeWeights":{"사랑·가족":5,"관계·외로움":4}},{"id":"q055","text":"행복한 가정은 모두 비슷한 이유로 행복하지만, 불행한 가정은 저마다의 이유로 불행하다.","author":"레프 톨스토이","origin":"《안나 카레니나》","form":"명언","category":"문학·예술","theme":"사랑·가족","tone":"전환","commentary":"가족이나 부부 관계가 내 뜻대로 흘러가지 않아 괴로울 때, 관계의 행복이란 어느 한쪽의 희생이 아니라 여러 균형이 함께 지켜질 때 가능함을 성찰하게 합니다.","reflectionPrompt":"가까운 관계의 균형을 지키기 위해 오늘 서로 조율해야 할 부분은 무엇인가요?","keywords":["가족","결혼","가정","갈등","불행","행복","사랑","배우자","부모"],"themeWeights":{"사랑·가족":5,"관계·외로움":3}},{"id":"q056","text":"남의 눈을 의식하지 않고 자기만의 글을 쓰려면 돈과 자기만의 방이 필요하다.","author":"버지니아 울프","origin":"《자기만의 방》","form":"명언","category":"문학·예술","theme":"진로·일","tone":"실천","commentary":"꿈과 창작을 지키기 위해서라도 현실적인 경제력과 독립적인 사유의 공간이 필수임을 일깨우며, 현실과 이상 사이의 단단한 발판을 마련하게 합니다.","reflectionPrompt":"누구에게도 방해받지 않고 나만의 생각을 키울 수 있는 시간과 공간을 어떻게 확보할 수 있을까요?","keywords":["독립","돈","경제","창작","글쓰기","공간","꿈","자립","커리어"],"themeWeights":{"진로·일":5,"돈·현실":4}},{"id":"q057","text":"죽는 날까지 하늘을 우러러 한 점 부끄럼이 없기를, 잎새에 이는 바람에도 나는 괴로워했다.","author":"윤동주","origin":"〈서시〉","form":"명언","category":"문학·예술","theme":"마음·자존감","tone":"위로","commentary":"작은 일에도 양심이 걸리고 스스로가 유독 예민하고 약한 것 같아 힘들 때, 그 섬세한 부끄러움과 성찰이야말로 영혼이 맑다는 증거임을 위로해 줍니다.","reflectionPrompt":"예민해서 힘들다고 탓하기 전에, 내 마음이 그만큼 섬세하게 살아 있음을 인정해 주면 어떨까요?","keywords":["예민","양심","부끄럼","성찰","마음","자책","위로","순수","시"],"themeWeights":{"마음·자존감":5,"선택·의미":4}},{"id":"q058","text":"세상에는 다른 사람처럼 되려 하지 말고, 있는 그대로의 나로 살아가야 할 몫이 있다.","author":"오스카 와일드","origin":"영국 작가 · 극작가 사상","form":"격언","category":"문학·예술","theme":"마음·자존감","tone":"전환","commentary":"“나는 이미 나 자신이어야 한다. 다른 사람들의 자리는 이미 다 차 있기 때문이다.” 타인의 흉내를 멈추고 내 개성을 긍정하게 하는 위트 있는 문장입니다.","reflectionPrompt":"남의 장점을 부러워하느라 놓치고 있던, 나만이 가진 고유한 매력이나 강점은 무엇인가요?","keywords":["비교","남들","자존감","개성","나답게","열등감","자신감","부러움"],"themeWeights":{"마음·자존감":5,"관계·외로움":3}},{"id":"q059","text":"인생은 탐구하면서 살아가는 것이 아니라, 살아가면서 탐구하는 것이다.","author":"양귀자","origin":"《모순》","form":"명언","category":"문학·예술","theme":"선택·의미","tone":"실천","commentary":"모든 경우의 수를 계산해 보고 완벽한 정답을 찾은 뒤에야 움직이려다 제자리에 멈춰 있을 때, 직접 살아내며 부딪혀야 비로소 답이 보임을 일깨웁니다.","reflectionPrompt":"완벽히 알기 전에는 시작 못 하겠다며 미뤄둔 일 중, 일단 해보면 길이 보일 일은 무엇인가요?","keywords":["선택","고민","계산","망설임","인생","실행","모순","결정","사랑"],"themeWeights":{"선택·의미":5,"진로·일":3}},{"id":"q060","text":"가장 어두운 밤도 결국은 끝나고, 해는 다시 떠오른다.","author":"빅토르 위고","origin":"《레 미제라블》","form":"명언","category":"문학·예술","theme":"마음·자존감","tone":"위로","commentary":"끝이 보이지 않는 괴로움 속에서 “이 힘든 시간이 영원히 끝나지 않을 것 같다”는 공포가 엄습할 때, 모든 밤에는 끝이 있다는 담담한 진실로 숨을 틔워 줍니다.","reflectionPrompt":"지금 이 캄캄한 밤을 무사히 건너기 위해 오늘 나에게 필요한 작은 휴식은 무엇인가요?","keywords":["어둠","밤","우울","절망","슬픔","위로","희망","고통","이별"],"themeWeights":{"마음·자존감":5,"사랑·가족":3}},{"id":"q061","text":"지금 당장 답을 구하려 하지 마라. 질문들을 사랑하며 살다 보면 언젠가 해답 속으로 걸어 들어가게 된다.","author":"라이너 마리아 릴케","origin":"《젊은 시인에게 보내는 편지》","form":"명언","category":"문학·예술","theme":"선택·의미","tone":"위로","commentary":"삶의 큰 질문에 당장 명쾌한 결론이 나오지 않아 조바심이 날 때, 서두르지 말고 그 질문과 함께 시간을 살아내라는 시인의 다정한 편지입니다.","reflectionPrompt":"당장 결론을 내리지 못해도 괜찮으니, 당분간 내 마음에 품고 천천히 답을 익혀갈 질문은 무엇인가요?","keywords":["질문","조바심","고민","방황","청춘","진로","답답","위로","시간"],"themeWeights":{"선택·의미":5,"진로·일":3}},{"id":"q062","text":"인간은 파괴될 수는 있어도 패배하지는 않는다.","author":"어니스트 헤밍웨이","origin":"《노인과 바다》","form":"명언","category":"문학·예술","theme":"진로·일","tone":"위로","commentary":"결과가 뜻대로 남지 않아 억울하고 허탈할 때도, 내가 끝까지 물러서지 않고 지켜낸 과정과 존엄은 결코 빼앗기지 않음을 힘있게 선언합니다.","reflectionPrompt":"결과와 무관하게 내가 끝까지 물러서지 않고 버텨낸 시간 자체를 칭찬해 준다면 어떤 말을 해주고 싶나요?","keywords":["패배","실패","결과","존엄","노력","허무","좌절","포기","인내"],"themeWeights":{"진로·일":5,"마음·자존감":4}},{"id":"q063","text":"살아가는 한, 아직 페이지가 남아 있는 한 기회는 언제든 다시 펼쳐진다.","author":"매트 헤이그","origin":"《미드나잇 라이브러리》","form":"명언","category":"문학·예술","theme":"선택·의미","tone":"위로","commentary":"“이미 너무 늦었어”, “내 인생은 망했어”라는 생각이 머리를 채울 때, 오늘이라는 백지 위에 얼마든지 새로운 장을 써 내려갈 수 있음을 건넵니다.","reflectionPrompt":"지나간 페이지에 연연하지 않고 내일 새로 펼쳐보고 싶은 삶의 다음 장은 어떤 이야기인가요?","keywords":["후회","늦었","망했","실패","기회","우울","인생","시작","위로"],"themeWeights":{"선택·의미":5,"마음·자존감":4}},{"id":"q064","text":"살다 보면 흉터가 훈장이 되기도 하고, 지나온 아픔이 타인을 안아주는 손길이 되기도 한다.","author":"박완서","origin":"현대 한국 문학 사유","form":"명언","category":"문학·예술","theme":"사랑·가족","tone":"위로","commentary":"지금 겪는 아픔이 그저 무의미한 고통으로만 느껴질 때, 훗날 그 상처가 다른 사람의 아픔을 누구보다 깊이 이해하게 해주는 다정한 공감의 뿌리가 됨을 일깨웁니다.","reflectionPrompt":"예전에 겪었던 힘든 경험이 오히려 지금 누군가를 이해하는 데 도움을 주었던 적이 있나요?","keywords":["상처","아픔","위로","공감","고통","가족","이별","슬픔","시간"],"themeWeights":{"사랑·가족":4,"관계·외로움":4,"마음·자존감":4}},{"id":"q065","text":"당신의 감정은 옳다. 감정은 옳고 그름의 심판 대상이 아니라 존재하는 사실이기 때문이다.","author":"정혜신","origin":"《당신이 옳다》","form":"잠언","category":"심리·관계","theme":"마음·자존감","tone":"위로","commentary":"“내가 너무 예민한가?”, “이렇게 화내면 안 되는데”라며 내 감정을 검열하고 억누를 때, 이유를 따지기 전에 지금 내 마음이 아프다는 사실부터 인정해 주라고 말합니다.","reflectionPrompt":"옳고 그름을 따지지 않고 “그래, 그럴 수 있어”라고 먼저 안아주고 싶은 내 감정은 무엇인가요?","keywords":["감정","예민","눈물","상처","억울","슬픔","우울","위로","공감","마음"],"themeWeights":{"마음·자존감":5,"관계·외로움":3}},{"id":"q066","text":"미움받을 용기란 남을 함부로 대하는 게 아니라, 남의 평가로부터 자유로워지는 용기다.","author":"알프레드 아들러","origin":"개인심리학 · 과제 분리 사상","form":"격언","category":"심리·관계","theme":"관계·외로움","tone":"전환","commentary":"모두에게 좋은 사람으로 남으려다 정작 내 마음을 소진하고 있을 때, 나를 싫어할 권리까지 상대의 과제로 돌려주며 홀가분해지는 법을 알려줍니다.","reflectionPrompt":"거절하지 못해 떠안았던 부탁 중, 이제는 상대의 몫으로 돌려놓아야 할 과제는 무엇인가요?","keywords":["거절","눈치","미움","착한","인간관계","관계","평판","자유","부담"],"themeWeights":{"관계·외로움":5,"마음·자존감":4}},{"id":"q067","text":"오늘이라는 구획 안에서 살아라. 내일의 짐까지 오늘 지려고 할 때 마음은 무너진다.","author":"데일 카네기","origin":"《데일 카네기 자기관리론》","form":"잠언","category":"심리·관계","theme":"마음·자존감","tone":"실천","commentary":"한 달 뒤, 일 년 뒤의 걱정까지 한꺼번에 끌어안고 숨이 턱 막힐 때, 과거와 미래의 문을 닫고 오직 오늘 하루 내가 감당할 수 있는 분량에만 집중하게 돕습니다.","reflectionPrompt":"내일의 걱정을 잠시 문 밖에 세워두고, 오늘 하루 내가 해낼 수 있는 일에만 집중해 본다면 무엇인가요?","keywords":["걱정","불안","수면","스트레스","미래","오늘","초조","압박","피로"],"themeWeights":{"마음·자존감":5,"진로·일":4}},{"id":"q068","text":"미성숙한 사랑은 “당신이 필요해서 사랑한다”고 말하고, 성숙한 사랑은 “사랑하기에 당신이 필요하다”고 말한다.","author":"에리히 프롬","origin":"《사랑의 기술》","form":"금언","category":"심리·관계","theme":"사랑·가족","tone":"전환","commentary":"외로움을 달래기 위해 상대를 붙잡고 요구하다가 갈등을 빚고 있을 때, 사랑은 소유나 의존이 아니라 상대를 독립된 인격으로 존중하는 능동적 태도임을 일깨웁니다.","reflectionPrompt":"상대에게 채워달라고 기대했던 마음을 잠시 거두고, 내가 먼저 건네고 싶은 배려는 무엇인가요?","keywords":["사랑","연애","집착","의존","외로움","결혼","이별","서운","연인"],"themeWeights":{"사랑·가족":5,"관계·외로움":4}},{"id":"q069","text":"완벽주의는 자기계발이 아니라, 상처받지 않으려는 20톤짜리 방패에 불과하다.","author":"브레네 브라운","origin":"《불완전함의 선물》","form":"격언","category":"심리·관계","theme":"마음·자존감","tone":"전환","commentary":"완벽하게 해내지 못할 바엔 아예 시작도 안 하거나, 작은 허점에도 스스로를 혹독하게 몰아세울 때 그 방패가 오히려 나를 고립시키고 있음을 보여줍니다.","reflectionPrompt":"완벽하지 않으면 어쩌나 하는 두려움 때문에 미뤄두었던 시도는 무엇인가요?","keywords":["완벽주의","완벽","실수","자책","수치심","자존감","두려움","미루"],"themeWeights":{"마음·자존감":5,"진로·일":3}},{"id":"q070","text":"인생의 중반 이후에도 무너지지 않는 힘은 남의 기대가 아닌 나의 그림자까지 받아들이는 데서 온다.","author":"칼 구스타프 융","origin":"분석심리학 개성화 사상","form":"잠언","category":"심리·관계","theme":"마음·자존감","tone":"전환","commentary":"내 안의 질투심, 나약함, 서툰 면모를 숨기려 애쓰다 지칠 때, 못난 부분까지도 온전한 나의 일부로 끌어안을 때 비로소 흔들리지 않는 어른이 됨을 전합니다.","reflectionPrompt":"내가 가장 숨기고 싶었던 약점 하나를 “그래도 내 일부지”라고 인정해 준다면 마음이 어떻게 달라질까요?","keywords":["자기이해","약점","질투","열등감","어른","나이","내면","자존감","치유"],"themeWeights":{"마음·자존감":5,"선택·의미":4}},{"id":"q071","text":"사람들로부터 좋은 인상을 얻는 가장 빠른 길은 내가 먼저 상대의 이야기에 진심으로 귀를 기울이는 것이다.","author":"데일 카네기","origin":"《데일 카네기 인간관계론》","form":"격언","category":"심리·관계","theme":"관계·외로움","tone":"실천","commentary":"대화 자리에서 무슨 말을 해야 멋져 보일까 긴장하다 어색해질 때, 나를 증명하려는 애씀을 내려놓고 상대에게 순수한 관심을 건네면 관계가 훨씬 부드러워집니다.","reflectionPrompt":"오늘 만난 사람에게 조언이나 평가 대신 먼저 건네볼 수 있는 따뜻한 질문 하나는 무엇일까요?","keywords":["대화","경청","인간관계","친구","동료","긴장","소통","모임","사회성"],"themeWeights":{"관계·외로움":5,"진로·일":3}},{"id":"q072","text":"고통이 일어나는 이유는 내 마음이 아니라, 타인과 나를 끊임없이 비교하는 습관 때문이다.","author":"김수현","origin":"《나는 나로 살기로 했다》 사상","form":"명언","category":"심리·관계","theme":"마음·자존감","tone":"위로","commentary":"충분히 잘 살아오고 있는데도 남의 화려한 장면만 보다가 내 일상이 초라해 보일 때, 비교의 안경을 벗어야 진짜 내 삶의 행복이 보임을 알려줍니다.","reflectionPrompt":"잠시 화면을 끄고 비교를 멈추었을 때, 오늘 내 일상에서 가장 마음에 드는 장면은 무엇인가요?","keywords":["비교","SNS","인스타","박탈감","초라","자존감","열등감","남들","위로"],"themeWeights":{"마음·자존감":5,"돈·현실":2}},{"id":"q073","text":"가장 깊은 외로움은 사람이 없어서가 아니라, 진짜 내 모습을 보여줄 수 없을 때 찾아온다.","author":"로버트 와이스 / 관계 심리학","origin":"현대 외로움 연구 사상","form":"잠언","category":"심리·관계","theme":"관계·외로움","tone":"위로","commentary":"수많은 사람 속에 섞여 있으면서도 왠지 공허하고 외로울 때, 억지로 인맥을 늘리기보다 솔직한 마음을 나눌 수 있는 한두 사람과의 진심이 중요함을 일깨웁니다.","reflectionPrompt":"가면을 벗고 “나 요즘 사실 좀 힘들어”라고 말할 수 있는 단 한 사람이 떠오른다면 누구인가요?","keywords":["외로움","외롭","고독","혼자","가면","공허","친구","연결","진심"],"themeWeights":{"관계·외로움":5,"사랑·가족":3}},{"id":"q074","text":"좋은 경계선은 타인을 밀어내는 벽이 아니라, 내가 상처받지 않고 상대를 계속 사랑할 수 있게 돕는 문이다.","author":"브레네 브라운 / 관계 경계 사상","origin":"건강한 바운더리 심리학","form":"격언","category":"심리·관계","theme":"관계·외로움","tone":"실천","commentary":"가족이나 가까운 친구에게 무리하게 맞춰주다 지쳐서 오히려 관계를 끊고 싶어질 때, 미리 정중한 선을 그어두어야 관계를 오래 지킬 수 있음을 알려줍니다.","reflectionPrompt":"미워하지 않고 오래 함께 가기 위해 내가 조심스럽게 세워야 할 선 하나는 무엇인가요?","keywords":["거절","경계","선","가족","친구","눈치","부담","갈등","관계"],"themeWeights":{"관계·외로움":5,"사랑·가족":4}},{"id":"q075","text":"자존감의 회복은 나를 대단한 사람으로 꾸미는 것이 아니라, 지금의 나를 존중하기로 결심하는 데서 시작된다.","author":"윤홍균","origin":"《자존감 수업》","form":"잠언","category":"심리·관계","theme":"마음·자존감","tone":"실천","commentary":"큰 성공을 이루어야만 나를 좋아할 수 있다고 조건을 걸어두는 습관을 멈추고, 부족한 지금 상태에서도 스스로를 함부로 대하지 않겠다는 다짐이 출발점임을 전합니다.","reflectionPrompt":"어떤 조건이나 성과와 상관없이 오늘 내가 나 자신에게 지키고 싶은 최소한의 예의는 무엇인가요?","keywords":["자존감","자기비난","자책","자신감","존중","성취","비교","실수"],"themeWeights":{"마음·자존감":5}},{"id":"q076","text":"누군가를 진정으로 이해하려면 그의 신발을 신고 한동안 걸어보아야 한다.","author":"하퍼 리","origin":"《앵무새 죽이기》","form":"명언","category":"심리·관계","theme":"관계·외로움","tone":"전환","commentary":"가족이나 직장 동료의 말이 도무지 이해되지 않아 미워질 때, 상대의 입장과 사정을 한 번만 먼저 헤아려 보면 날 선 감정이 누그러짐을 일깨워 줍니다.","reflectionPrompt":"요즘 나를 답답하게 했던 상대가 처해 있는 보이지 않는 압박은 무엇일까요?","keywords":["이해","공감","오해","갈등","부모","동료","가족","편견","관계"],"themeWeights":{"관계·외로움":5,"사랑·가족":4}},{"id":"q077","text":"천 리 길도 한 걸음부터 시작된다.","author":"한국 속담 · 노자","origin":"전통 속담 · 《도덕경》 64장","form":"속담","category":"속담·전통 격언","theme":"진로·일","tone":"실천","commentary":"목표가 너무 크고 아득해서 도무지 어디서부터 손을 대야 할지 엄두가 나지 않을 때, 거대한 전체가 아니라 오늘 내딛는 딱 한 걸음만 보라고 말해줍니다.","reflectionPrompt":"머릿속의 거대한 계획을 접어두고, 오늘 당장 5분 안에 할 수 있는 첫 걸음은 무엇인가요?","keywords":["시작","미루","막막","목표","공부","습관","작심삼일","실행","계획"],"themeWeights":{"진로·일":5,"선택·의미":3}},{"id":"q078","text":"비 온 뒤에 땅이 굳어진다.","author":"한국 속담","origin":"한국 전통 속담","form":"속담","category":"속담·전통 격언","theme":"관계·외로움","tone":"위로","commentary":"연인이나 가족, 친구와 크게 다투거나 힘든 고비를 겪어 관계가 깨질까 봐 겁날 때, 갈등을 솔직하게 건너고 나면 오히려 더 단단한 신뢰가 자리 잡음을 전합니다.","reflectionPrompt":"이번 다툼이나 갈등을 통해 우리가 서로에 대해 새로 알게 된 진심은 무엇인가요?","keywords":["갈등","싸움","화해","연애","가족","친구","시련","위기","관계","위로"],"themeWeights":{"관계·외로움":4,"사랑·가족":5,"마음·자존감":3}},{"id":"q079","text":"이 또한 지나가리라.","author":"탈무드 · 페르시아 격언","origin":"유대 경전 지혜 · 고대 격언","form":"금언","category":"속담·전통 격언","theme":"마음·자존감","tone":"위로","commentary":"기쁜 순간에는 교만하지 않게, 견디기 버거운 슬픔과 절망의 순간에는 포기하지 않게 붙잡아 주는 가장 오래되고 다정한 한 줄의 문장입니다.","reflectionPrompt":"예전에 죽을 만큼 힘들었던 일도 결국 지나갔던 것처럼, 오늘의 고통도 흘러갈 것이라 믿어볼까요?","keywords":["힘들","우울","슬픔","이별","고통","절망","시간","위로","불안","버티"],"themeWeights":{"마음·자존감":5,"사랑·가족":3}},{"id":"q080","text":"새옹지마(塞翁之馬): 지금의 불행이 훗날 어떤 복으로 돌아올지 아무도 알 수 없다.","author":"전통 고사성어","origin":"《회남자》 인간훈","form":"격언","category":"속담·전통 격언","theme":"선택·의미","tone":"위로","commentary":"원치 않던 이별, 퇴사, 탈락이 당장은 끔찍한 불행처럼 보여도, 긴 시간의 흐름 속에서는 전혀 다른 좋은 인연과 기회의 입구가 될 수 있음을 일깨워 줍니다.","reflectionPrompt":"지금 당장 일어난 불운이 긴 인생에서는 어떤 전환점이 될 수도 있다고 열어두면 어떨까요?","keywords":["실패","탈락","불운","이별","퇴사","후회","인생","위로","기회"],"themeWeights":{"선택·의미":5,"진로·일":3}},{"id":"q081","text":"티끌 모아 태산이 된다.","author":"한국 속담","origin":"한국 전통 속담","form":"속담","category":"속담·전통 격언","theme":"돈·현실","tone":"실천","commentary":"적은 저축이나 하루 20분의 공부가 너무 보잘것없어 보여 그만두고 싶을 때, 보이지 않는 작은 축적이 어느 순간 거대한 산을 이룬다는 진리를 전합니다.","reflectionPrompt":"너무 사소해 보여서 무시했던 작은 실천 중 오늘 다시 주워 담을 것은 무엇인가요?","keywords":["저축","돈","종잣돈","습관","공부","노력","성실","재테크","월급"],"themeWeights":{"돈·현실":5,"진로·일":4}},{"id":"q082","text":"빨리 가려면 혼자 가고, 멀리 가려면 함께 가라.","author":"아프리카 속담","origin":"아프리카 전통 속담","form":"속담","category":"속담·전통 격언","theme":"관계·외로움","tone":"전환","commentary":"모든 일을 혼자 완벽히 해내려다 고립되고 지쳤거나, 느린 동료들 때문에 조급함이 들 때, 긴 여정을 끝까지 완주하게 하는 힘은 결국 동행에 있음을 일깨워 줍니다.","reflectionPrompt":"혼자 떠안고 있던 짐을 기꺼이 나누고 함께 걸어갈 수 있는 동료나 가족은 누구인가요?","keywords":["협업","동료","팀","혼자","외로움","가족","연대","관계","사업"],"themeWeights":{"관계·외로움":5,"진로·일":4}},{"id":"q083","text":"모든 일의 시작이 곧 반이다.","author":"아리스토텔레스 · 한국 속담","origin":"시작이 반이다","form":"속담","category":"속담·전통 격언","theme":"진로·일","tone":"실천","commentary":"완벽한 준비를 갖추느라 정작 첫 단추조차 끼우지 못하고 있을 때, 서툴더라도 일단 시작해 버리는 순간 고민의 절반은 이미 해결됨을 알려줍니다.","reflectionPrompt":"고민만 몇 주째 하던 일에서 오늘 엉성하더라도 첫 문장, 첫 행동만 해치워 보면 어떨까요?","keywords":["시작","미루","완벽주의","게으름","실행","고민","작심삼일","공부"],"themeWeights":{"진로·일":5,"마음·자존감":3}},{"id":"q084","text":"등잔 밑이 어둡다. 멀리서 찾던 답이 때로는 바로 내 곁의 일상 속에 있다.","author":"한국 속담","origin":"한국 전통 속담","form":"속담","category":"속담·전통 격언","theme":"사랑·가족","tone":"전환","commentary":"특별한 성취나 멀리 있는 행복만 쫓느라 정작 곁에서 나를 지탱해 주는 가족, 건강, 소소한 일상의 가치를 놓치고 있을 때 시선을 돌려줍니다.","reflectionPrompt":"당연하게 여겨 고마움을 잊고 지냈던 내 일상의 가장 가까운 축복은 무엇인가요?","keywords":["가족","일상","행복","감사","부모","사랑","공허","놓친"],"themeWeights":{"사랑·가족":4,"선택·의미":4}},{"id":"q085","text":"누구에게나 물고기를 잡아주기보다, 스스로 물고기 잡는 법을 배워야 평생 굶지 않는다.","author":"탈무드 격언","origin":"《탈무드》","form":"잠언","category":"속담·전통 격언","theme":"돈·현실","tone":"실천","commentary":"단기적인 정답이나 남의 종목 추천, 요행에 기대다가 불안해질 때, 스스로 판단하고 돈을 다루며 일하는 근본적인 힘을 길러야 함을 가르쳐 줍니다.","reflectionPrompt":"남의 답안을 베끼는 대신 내가 스스로 원리를 공부해 익혀두고 싶은 분야는 무엇인가요?","keywords":["공부","독립","자립","투자","경제","돈","실력","재테크","습관"],"themeWeights":{"돈·현실":5,"진로·일":4}},{"id":"q086","text":"쇠뿔도 단김에 빼라. 그러나 분노가 치밀 때는 열을 센 뒤에 입을 열어라.","author":"한국 속담 · 탈무드 지혜","origin":"실행과 절제의 전통 격언","form":"속담","category":"속담·전통 격언","theme":"관계·외로움","tone":"실천","commentary":"할 일은 미루지 말고 바로 움직이되, 화가 난 순간의 말만은 잠시 멈추라는 지혜입니다. 감정에 휩쓸린 후회스러운 말실수를 막아줍니다.","reflectionPrompt":"해야 할 일은 바로 시작하고, 화가 나는 말은 10초만 멈춘다면 오늘 어떤 일이 달라질까요?","keywords":["분노","화","말실수","갈등","실행","미루","인내","관계","감정"],"themeWeights":{"관계·외로움":4,"진로·일":3}},{"id":"q087","text":"물방울이 바위를 뚫는 것은 힘이 세서가 아니라 끊임없이 떨어지기 때문이다.","author":"루크레티우스 · 동양 격언","origin":"수적천석(水滴穿石)","form":"격언","category":"속담·전통 격언","theme":"진로·일","tone":"실천","commentary":"타고난 재능이 부족한 것 같아 기가 죽고 중도에 그만두고 싶을 때, 결국 거대한 바위를 움직이는 것은 반짝이는 천재성이 아니라 꾸준함임을 보여줍니다.","reflectionPrompt":"속도는 느리더라도 내가 포기하지 않고 꾸준히 두드리고 싶은 영역은 어디인가요?","keywords":["끈기","노력","재능","포기","공부","시험","수험","성실","그릿"],"themeWeights":{"진로·일":5,"마음·자존감":3}},{"id":"q088","text":"세상에서 가장 현명한 사람은 누구에게서나 배우는 사람이고, 가장 부유한 사람은 자기가 가진 것에 만족하는 사람이다.","author":"탈무드","origin":"《탈무드》 아보트 편","form":"잠언","category":"속담·전통 격언","theme":"돈·현실","tone":"전환","commentary":"남과 비교하며 늘 부족함에 시달리는 마음을 다스리고, 삶의 모든 만남을 배움의 기회로 여기는 풍요로운 태도를 건네줍니다.","reflectionPrompt":"오늘 만난 사람이나 겪은 일에서 내가 겸손하게 배울 수 있는 점 한 가지는 무엇인가요?","keywords":["만족","겸손","배움","비교","돈","부자","행복","여유","관계"],"themeWeights":{"돈·현실":4,"관계·외로움":4,"마음·자존감":4}},{"id":"q089","text":"신에게는 아직 열두 척의 배가 남아 있사옵니다.","author":"이순신","origin":"명량해전 장계","form":"명언","category":"실천·태도","theme":"진로·일","tone":"실천","commentary":"모두가 끝났다고 말하고 가진 자원이 초라해 보일 때조차, 없는 것을 한탄하기 전에 지금 내 손에 남아 있는 최소한의 가능성을 붙잡고 돌파하는 태도를 일깨웁니다.","reflectionPrompt":"잃어버린 조건을 세어보기 전에, 지금 내 손에 여전히 남아 있는 강점과 자원은 무엇인가요?","keywords":["위기","포기","절망","자원","도전","책임","극복","용기","리더"],"themeWeights":{"진로·일":5,"돈·현실":3}},{"id":"q090","text":"아무리 어지러운 때라도 마음을 다잡고 매일 성실히 기록하고 배우는 자는 길을 잃지 않는다.","author":"정약용","origin":"다산 정약용 유배지 서신 사상","form":"잠언","category":"실천·태도","theme":"선택·의미","tone":"실천","commentary":"원치 않는 고립이나 정체기를 보내고 있을 때, 억울함에 멈춰 있기보다 지금 자리에서 묵묵히 배우고 기록하며 다음 시대를 준비하는 지혜를 전합니다.","reflectionPrompt":"지금 이 멈춘 듯한 시간을 훗날 내 가장 깊은 내공의 시간으로 채우기 위해 무엇을 기록해 볼까요?","keywords":["정체기","고립","공부","기록","성실","역경","준비","배움","인내"],"themeWeights":{"선택·의미":4,"진로·일":5}},{"id":"q091","text":"행복의 문 하나가 닫히면 다른 문이 열린다. 하지만 우리는 닫힌 문만 오래 바라보느라 열린 문을 보지 못한다.","author":"헬렌 켈러","origin":"에세이 사상","form":"명언","category":"실천·태도","theme":"선택·의미","tone":"위로","commentary":"실패한 계획이나 떠나간 인연 앞을 떠나지 못하고 미련에 갇혀 있을 때, 시선을 돌려 지금 내 곁에 새로 열려 있는 문을 발견하게 도와줍니다.","reflectionPrompt":"닫힌 문을 원망하느라 내가 아직 살펴보지 못한 새로운 가능성의 문은 어디에 있을까요?","keywords":["후회","이별","실패","미련","기회","변화","위로","시선","새로운"],"themeWeights":{"선택·의미":5,"사랑·가족":3,"마음·자존감":4}},{"id":"q092","text":"세상에서 보고 싶은 변화가 있다면, 바로 당신 스스로가 그 변화가 되어라.","author":"마하트마 간디","origin":"인도 독립운동가 사상","form":"금언","category":"실천·태도","theme":"관계·외로움","tone":"실천","commentary":"주변 사람들과 세상이 왜 바뀌지 않나 답답하고 원망스러울 때, 남을 고치려 하기 전에 나부터 내가 바라는 태도를 먼저 살아내는 힘을 일깨웁니다.","reflectionPrompt":"상대가 먼저 변해주길 기다리던 태도 중, 오늘 내가 먼저 실천해 볼 수 있는 것은 무엇인가요?","keywords":["변화","불만","사회","관계","가족","회사","실천","태도","원망"],"themeWeights":{"관계·외로움":4,"선택·의미":4}},{"id":"q093","text":"위대한 영광은 한 번도 넘어지지 않는 데 있지 않고, 넘어질 때마다 다시 일어서는 데 있다.","author":"넬슨 만델라","origin":"《자유를 향한 머나먼 길》","form":"명언","category":"실천·태도","theme":"마음·자존감","tone":"위로","commentary":"한 번 넘어진 것으로 모든 게 끝난 것처럼 부끄럽고 좌절스러울 때, 27년의 시련 끝에서도 다시 선 만델라의 목소리가 다시 일어설 힘을 줍니다.","reflectionPrompt":"넘어진 자리를 털고 다시 일어서는 나 자신을 조금 더 다정하게 격려해 준다면 어떤 말을 건넬까요?","keywords":["실패","좌절","재기","부끄럼","위로","회복","포기","용기","인내"],"themeWeights":{"마음·자존감":5,"진로·일":4}},{"id":"q094","text":"나는 한 가지 발차기를 만 번 연습한 사람을 두려워한다.","author":"이소룡","origin":"무술 철학 어록","form":"격언","category":"실천·태도","theme":"진로·일","tone":"실천","commentary":"이것저것 다 잘하려다 번번이 어중간하게 끝나고 산만해질 때, 단 한 가지 핵심 실력을 끝까지 파고드는 집중의 힘을 명쾌하게 보여줍니다.","reflectionPrompt":"욕심을 덜어내고 내가 앞으로 꾸준히 만 번 연습하듯 연마하고 싶은 한 가지는 무엇인가요?","keywords":["집중","전문성","실력","꾸준","산만","공부","직장","취업","노력"],"themeWeights":{"진로·일":5}},{"id":"q095","text":"하루라도 책을 읽지 않으면 입 안에 가시가 돋는다.","author":"안중근","origin":"여순 감옥 유묵","form":"금언","category":"실천·태도","theme":"마음·자존감","tone":"실천","commentary":"바쁘고 피곤한 일상에 쫓겨 생각이 얕아지고 마음이 거칠어지는 느낌이 들 때, 하루 한 페이지의 독서가 마음을 다듬는 가장 좋은 습관임을 일깨웁니다.","reflectionPrompt":"오늘 스마트폰 대신 단 10분이라도 눈을 두고 싶은 문장이나 책은 무엇인가요?","keywords":["독서","공부","습관","스마트폰","집중","배움","성찰","마음"],"themeWeights":{"마음·자존감":3,"진로·일":4}},{"id":"q096","text":"나무를 심기에 가장 좋은 때는 20년 전이었고, 두 번째로 좋은 때는 바로 지금이다.","author":"중국 속담","origin":"동양 전통 격언","form":"속담","category":"실천·태도","theme":"선택·의미","tone":"실천","commentary":"“진작 시작할걸”, “이제 와서 시작하기엔 너무 늦었어”라는 후회가 앞을 막을 때, 어제를 탓하는 대신 바로 오늘 첫 삽을 뜨게 만드는 명쾌한 격려입니다.","reflectionPrompt":"“늦었다”는 핑계로 미루고 있었지만, 지금 시작하면 1년 뒤에는 고마워질 일은 무엇인가요?","keywords":["늦었","후회","나이","시작","투자","공부","이직","저축","결심"],"themeWeights":{"선택·의미":5,"진로·일":4,"돈·현실":4}},{"id":"q097","text":"포기하고 싶을 때마다 내가 왜 이 일을 시작했는지 떠올려 보라.","author":"무하마드 알리","origin":"복싱 선수 · 인권 운동가 사상","form":"격언","category":"실천·태도","theme":"진로·일","tone":"실천","commentary":"지루한 반복과 슬럼프에 빠져 초심을 잃어버렸을 때, 처음 가슴 뛰며 첫 발을 떼었던 이유를 다시 꺼내어 흔들리는 마음을 붙잡아 줍니다.","reflectionPrompt":"지금 하는 일을 처음 시작하던 날 내가 품었던 가장 순수한 기대는 무엇이었나요?","keywords":["포기","슬럼프","초심","지침","공부","취업","운동","도전","목표"],"themeWeights":{"진로·일":5,"선택·의미":3}},{"id":"q098","text":"모두가 똑같은 잣대로 재단될 때, 물고기에게 나무 오르기 실력을 시험하지 마라.","author":"현대 교육·지성 격언","origin":"재능의 다양성 격언","form":"격언","category":"실천·태도","theme":"마음·자존감","tone":"위로","commentary":"나와 맞지 않는 환경이나 시험 기준에서 성과를 못 내어 “나는 멍청한가 봐”라며 자존감이 무너질 때, 내가 빛날 수 있는 물이 따로 있음을 일깨워 줍니다.","reflectionPrompt":"내가 유독 힘겨워했던 기준 대신, 물 만난 물고기처럼 자연스럽게 힘을 발휘할 수 있는 환경은 어디일까요?","keywords":["적성","재능","진로","비교","열등감","자존감","취업","시험","다름"],"themeWeights":{"마음·자존감":5,"진로·일":5}},{"id":"q099","text":"사랑은 거창한 약속이 아니라, 상대의 서툰 하루를 조용히 안아주는 다정한 습관이다.","author":"현대 인문 잠언","origin":"일상의 관계 사유","form":"잠언","category":"실천·태도","theme":"사랑·가족","tone":"위로","commentary":"사랑하는 가족이나 연인에게 큰 무언가를 해줘야 한다는 부담이나 서운함이 쌓일 때, 거창한 이벤트보다 일상의 따뜻한 시선과 인사가 관계를 지킴을 전합니다.","reflectionPrompt":"오늘 사랑하는 사람에게 별다른 이유 없이 건네고 싶은 가장 소박한 다정함은 무엇인가요?","keywords":["사랑","가족","연애","결혼","부모","다정","일상","서운","연인"],"themeWeights":{"사랑·가족":5,"관계·외로움":4}},{"id":"q100","text":"오늘 내가 낭비한 하루는 어제 세상을 떠난 누군가가 그토록 간절히 바라던 내일이다.","author":"현대 잠언","origin":"삶의 소중함 잠언","form":"잠언","category":"실천·태도","theme":"선택·의미","tone":"전환","commentary":"무의미하게 흘려보내는 시간과 무기력 속에서 삶의 온도가 식어갈 때, 지금 내게 주어진 오늘이라는 시간이 얼마나 귀한 선물인지 일깨워 주는 마지막 문장입니다.","reflectionPrompt":"오늘 하루가 내게 온 특별한 선물이라면, 잠들기 전까지 어떤 순간 하나로 기억하고 싶나요?","keywords":["무기력","시간","삶","의미","오늘","공허","감사","후회","일상"],"themeWeights":{"선택·의미":5,"마음·자존감":4}}];
+        var THEME_SIGNALS = [{"theme":"진로·일","label":"일과 방향성, 소진","patterns":["회사","직장","퇴사","이직","취업","면접","상사","업무","일","커리어","진로","번아웃","야근","성과","공부","시험","집중","습관","미루","무기력","슬럼프","창업","사업","리더","도전","적성"]},{"theme":"관계·외로움","label":"관계의 거리와 외로움","patterns":["사람","인간관계","관계","친구","눈치","거절","미움","갈등","서운","외로","외롭","혼자","고독","대화","소통","동료","소외","오해","다정","말실수","경계"]},{"theme":"마음·자존감","label":"불안한 마음과 자기 확신","patterns":["자존감","자신감","비교","열등감","자책","불안","걱정","우울","초조","완벽","실수","작아지","초라","예민","상처","마음","잠","새벽","두려","분노","화","부끄럼"]},{"theme":"선택·의미","label":"선택의 기로와 삶의 의미","patterns":["선택","결정","후회","방황","의미","공허","인생","삶","미래","막막","늦었","망설","혼란","포기","가치","꿈","방향","우주","자유","본질","질문"]},{"theme":"돈·현실","label":"경제적 고민과 현실의 무게","patterns":["돈","월급","경제","빚","투자","주식","부동산","집","생활비","가난","부자","재테크","노후","창업","현실","손실","금리","물가","소비","저축","종잣돈"]},{"theme":"사랑·가족","label":"사랑과 가족의 온기","patterns":["사랑","연애","이별","헤어","결혼","배우자","연인","가족","부모","엄마","아빠","아버지","어머니","명절","그리움","가정"]}];
+        var TONE_SIGNALS = {"위로":["지쳤","힘들","울고","눈물","외로","외롭","우울","상처","이별","헤어","아프","슬프","따뜻","위로","쉬고","번아웃"],"전환":["왜","눈치","비교","후회","의미","혼란","막막","고민","모르겠","생각","완벽","자유","관점","철학","고전"],"실천":["어떻게","방법","습관","미루","시작","실행","집중","이직","준비","관리","바꾸","계획","극복","저축","투자","공부"]};
+        var CATEGORY_HINTS = [{"category":"동서양 고전","hints":["고전","논어","노자","장자","스토아","옛날"]},{"category":"경제·일·리더십","hints":["경제","투자","주식","돈","경영","리더","사업"]},{"category":"과학·지성","hints":["과학","우주","데이터","사실","진화","호기심"]},{"category":"속담·전통 격언","hints":["속담","격언","탈무드","옛말"]}];
+        var INITIAL_SAVED = [];
+        var INITIAL_HISTORY = [{"worry":"어떻게 살아야 할까요?","primaryQuoteId":"q059","createdAt":"12월 8일"}];
+
+        var SAMPLE_WORRIES = [
+          '회사 일에 지쳐서 번아웃이 온 것 같고 쉬어도 죄책감이 들어요.',
+          '남들과 비교하며 자꾸 작아지고 나만 늦은 것 같아 조바심이 나요.',
+          '인간관계에서 눈치를 너무 많이 보고 거절을 못 해서 힘들어요.',
+          '돈과 미래에 대한 불안 때문에 밤에 잠이 잘 오지 않아요.',
+          '지난 선택들이 자꾸 후회되고 앞으로 어떻게 살아야 할지 막막해요.',
+          '가족이나 사랑하는 사람과의 다툼과 서운함을 풀고 싶어요.'
+        ];
+
+        var CATEGORY_FILTERS = ['전체', '동서양 고전', '철학·사유', '경제·일·리더십', '과학·지성', '문학·예술', '심리·관계', '속담·전통 격언', '실천·태도'];
+        var FORM_FILTERS = ['전체', '명언', '격언', '금언', '잠언', '속담'];
+        var THEME_FILTERS = ['전체', '진로·일', '관계·외로움', '마음·자존감', '선택·의미', '돈·현실', '사랑·가족'];
+        var TONE_OPTIONS = [
+          { value: '전체', label: '맥락 자동 맞춤' },
+          { value: '위로', label: '따뜻한 위로' },
+          { value: '전환', label: '생각의 전환' },
+          { value: '실천', label: '실천의 용기' }
+        ];
+
+        var STORAGE_SAVED_KEY = 'daily-maxim-saved-quotes-v1';
+        var STORAGE_HISTORY_KEY = 'daily-maxim-worry-history-v1';
+
+        function loadStorage(key, fallback) {
+          try {
+            var raw = localStorage.getItem(key);
+            if (raw) return JSON.parse(raw);
+          } catch (e) {}
+          return fallback;
+        }
+
+        function saveStorage(key, val) {
+          try {
+            localStorage.setItem(key, JSON.stringify(val));
+          } catch (e) {}
+        }
+
+        var state = {
+          section: 'prescribe',
+          worryInput: '',
+          submittedWorry: '',
+          preferredTone: '전체',
+          recommendation: null,
+          archiveCategory: '전체',
+          archiveForm: '전체',
+          archiveTheme: '전체',
+          archiveQuery: '',
+          selectedQuoteId: null,
+          savedIds: loadStorage(STORAGE_SAVED_KEY, INITIAL_SAVED),
+          historyList: loadStorage(STORAGE_HISTORY_KEY, INITIAL_HISTORY)
+        };
+
+        function esc(str) {
+          return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+        }
+
+        var toastTimer = null;
+        function showToast(msg) {
+          var el = document.getElementById('toastEl');
+          el.textContent = msg;
+          el.classList.remove('hidden');
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            el.classList.add('hidden');
+          }, 2500);
+        }
+
+        function findQuoteById(id) {
+          for (var i = 0; i < QUOTES.length; i++) {
+            if (QUOTES[i].id === id) return QUOTES[i];
+          }
+          return null;
+        }
+
+        function buildContextualReason(quote, matchedKeywords, detectedThemes) {
+          var seen = {};
+          var uniqueHits = [];
+          for (var i = 0; i < matchedKeywords.length; i++) {
+            var kw = matchedKeywords[i];
+            if (!seen[kw]) {
+              seen[kw] = true;
+              uniqueHits.push(kw);
+              if (uniqueHits.length >= 3) break;
+            }
+          }
+          if (uniqueHits.length > 0) {
+            var phrase = uniqueHits.map(function (k) { return '‘' + k + '’'; }).join(', ');
+            return '적어주신 ' + phrase + '의 맥락과 맞닿아 있는 ' + quote.category + ' 분야의 ' + quote.form + '입니다. ' + quote.commentary;
+          }
+          var theme = detectedThemes[0] || quote.theme;
+          return '지금 마주한 ‘' + theme + '’의 고민을 ' + quote.category + '의 시선으로 비춰주는 ' + quote.form + '입니다. ' + quote.commentary;
+        }
+
+        function recommendQuotesForWorry(rawInput, preferredTone) {
+          var normalized = rawInput.trim().toLowerCase();
+          var themeScoreList = [];
+
+          for (var i = 0; i < THEME_SIGNALS.length; i++) {
+            var sig = THEME_SIGNALS[i];
+            var tScore = 0;
+            for (var j = 0; j < sig.patterns.length; j++) {
+              var p = sig.patterns[j];
+              if (normalized.indexOf(p) !== -1) {
+                tScore += p.length >= 2 ? 3 : 1.5;
+              }
+            }
+            if (tScore > 0) themeScoreList.push({ theme: sig.theme, score: tScore });
+          }
+
+          themeScoreList.sort(function (a, b) { return b.score - a.score; });
+          var detectedThemes = themeScoreList.map(function (item) { return item.theme; });
+
+          var detectedTone = '위로';
+          if (preferredTone !== '전체') {
+            detectedTone = preferredTone;
+          } else {
+            var bestToneScore = -1;
+            var tones = Object.keys(TONE_SIGNALS);
+            for (var t = 0; t < tones.length; t++) {
+              var toneKey = tones[t];
+              var words = TONE_SIGNALS[toneKey];
+              var cnt = 0;
+              for (var w = 0; w < words.length; w++) {
+                if (normalized.indexOf(words[w]) !== -1) cnt++;
+              }
+              if (cnt > bestToneScore) {
+                bestToneScore = cnt;
+                detectedTone = toneKey;
+              }
+            }
+          }
+
+          var scored = QUOTES.map(function (quote) {
+            var score = 0;
+            var matchedKeywords = [];
+
+            for (var k = 0; k < quote.keywords.length; k++) {
+              var kw = quote.keywords[k];
+              if (normalized.indexOf(kw) !== -1) {
+                score += kw.length >= 3 ? 6 : 4;
+                matchedKeywords.push(kw);
+              }
+            }
+
+            for (var c = 0; c < CATEGORY_HINTS.length; c++) {
+              var ch = CATEGORY_HINTS[c];
+              if (quote.category === ch.category) {
+                for (var h = 0; h < ch.hints.length; h++) {
+                  if (normalized.indexOf(ch.hints[h]) !== -1) {
+                    score += 5;
+                    break;
+                  }
+                }
+              }
+            }
+
+            for (var dt = 0; dt < detectedThemes.length; dt++) {
+              var th = detectedThemes[dt];
+              var rankBoost = dt === 0 ? 3 : 1.5;
+              var weight = quote.themeWeights[th] != null ? quote.themeWeights[th] : (quote.theme === th ? 3 : 0);
+              score += weight * rankBoost;
+            }
+
+            if (preferredTone !== '전체') {
+              if (quote.tone === preferredTone) score += 7;
+            } else if (quote.tone === detectedTone) {
+              score += 3;
+            }
+
+            if (matchedKeywords.length === 0 && detectedThemes.length === 0) {
+              if (quote.id === 'q001' || quote.id === 'q079' || quote.id === 'q061' || quote.id === 'q024' || quote.id === 'q059') {
+                score += 5;
+              }
+            }
+
+            return {
+              quote: quote,
+              score: score,
+              matchedKeywords: matchedKeywords,
+              connectionReason: buildContextualReason(quote, matchedKeywords, detectedThemes)
+            };
+          });
+
+          scored.sort(function (a, b) { return b.score - a.score; });
+
+          var primary = scored[0];
+          var remaining = scored.slice(1);
+          var complementary = [];
+          var usedCategories = {};
+          usedCategories[primary.quote.category] = true;
+
+          for (var r1 = 0; r1 < remaining.length; r1++) {
+            if (complementary.length >= 4) break;
+            var cand1 = remaining[r1];
+            if (!usedCategories[cand1.quote.category]) {
+              complementary.push(cand1);
+              usedCategories[cand1.quote.category] = true;
+            }
+          }
+
+          for (var r2 = 0; r2 < remaining.length; r2++) {
+            if (complementary.length >= 4) break;
+            var cand2 = remaining[r2];
+            var exists = complementary.some(function (x) { return x.quote.id === cand2.quote.id; });
+            if (!exists) complementary.push(cand2);
+          }
+
+          var finalThemes = detectedThemes.length > 0 ? detectedThemes.slice(0, 2) : [primary.quote.theme];
+          var themeLabels = finalThemes.map(function (th) {
+            for (var s = 0; s < THEME_SIGNALS.length; s++) {
+              if (THEME_SIGNALS[s].theme === th) return THEME_SIGNALS[s].label;
+            }
+            return th;
+          }).join(' · ');
+
+          var toneDesc = {
+            '위로': '마음을 먼저 다독여 주는 다정한 시선',
+            '전환': '생각의 매듭을 새로 풀어주는 통찰',
+            '실천': '오늘 당장 발걸음을 옮기게 하는 힘'
+          };
+
+          return {
+            detectedThemes: finalThemes,
+            detectedTone: detectedTone,
+            summaryLine: themeLabels + '의 맥락에서, ' + toneDesc[detectedTone] + '을 담은 다섯 문장을 고른 결과입니다.',
+            primary: primary,
+            complementary: complementary
+          };
+        }
+
+        function copyText(text, successMsg) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              showToast(successMsg);
+            }).catch(function () {
+              showToast('복사를 지원하지 않는 환경입니다.');
+            });
+          } else {
+            showToast('복사를 지원하지 않는 환경입니다.');
+          }
+        }
+
+        function toggleSave(id) {
+          var idx = state.savedIds.indexOf(id);
+          if (idx !== -1) {
+            state.savedIds = state.savedIds.filter(function (x) { return x !== id; });
+            showToast('문장집에서 해당 문장을 뺐습니다.');
+          } else {
+            state.savedIds = [id].concat(state.savedIds);
+            showToast('내 문장집에 저장했습니다.');
+          }
+          saveStorage(STORAGE_SAVED_KEY, state.savedIds);
+          renderAll();
+        }
+
+        function switchSection(sec) {
+          state.section = sec;
+          document.getElementById('sectionPrescribe').classList.toggle('hidden', sec !== 'prescribe');
+          document.getElementById('sectionArchive').classList.toggle('hidden', sec !== 'archive');
+          document.getElementById('sectionSaved').classList.toggle('hidden', sec !== 'saved');
+
+          var navBtns = document.querySelectorAll('.nav-btn');
+          for (var i = 0; i < navBtns.length; i++) {
+            navBtns[i].classList.toggle('active', navBtns[i].getAttribute('data-section') === sec);
+          }
+        }
+
+        function runPrescription(text, tone) {
+          var trimmed = text.trim();
+          if (!trimmed) {
+            showToast('마음속 고민을 한 문장이라도 적어주세요.');
+            document.getElementById('worryTextarea').focus();
+            return;
+          }
+          state.submittedWorry = trimmed;
+          state.recommendation = recommendQuotesForWorry(trimmed, tone);
+          switchSection('prescribe');
+
+          var filtered = state.historyList.filter(function (h) { return h.worry !== trimmed; });
+          var dateStr = new Date().toLocaleDateString('ko-KR', { month: 'short', day: 'numeric' });
+          state.historyList = [{
+            worry: trimmed,
+            primaryQuoteId: state.recommendation.primary.quote.id,
+            createdAt: dateStr
+          }].concat(filtered).slice(0, 5);
+          saveStorage(STORAGE_HISTORY_KEY, state.historyList);
+
+          renderAll();
+          setTimeout(function () {
+            var res = document.getElementById('resultSection');
+            if (res && !res.classList.contains('hidden')) {
+              res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          }, 50);
+        }
+
+        function renderHeaderCounts() {
+          document.getElementById('savedNavCount').textContent = '(' + state.savedIds.length + ')';
+          document.getElementById('heroCountText').textContent = '명언 · 격언 · 금언 · 잠언 · 속담 ' + QUOTES.length + '선';
+          document.getElementById('footerCountText').textContent = '총 ' + QUOTES.length + '개의 금언·격언·잠언·명언·속담 수록';
+        }
+
+        function renderToneButtons() {
+          var container = document.getElementById('toneGroup');
+          container.innerHTML = TONE_OPTIONS.map(function (opt) {
+            var active = state.preferredTone === opt.value;
+            return '<button type="button" role="radio" aria-checked="' + active + '" class="seg-btn ' + (active ? 'active' : '') + '" data-tone="' + esc(opt.value) + '">' + esc(opt.label) + '</button>';
+          }).join('');
+
+          var btns = container.querySelectorAll('button');
+          for (var i = 0; i < btns.length; i++) {
+            btns[i].addEventListener('click', function () {
+              state.preferredTone = this.getAttribute('data-tone');
+              renderToneButtons();
+              if (state.submittedWorry) {
+                runPrescription(state.submittedWorry, state.preferredTone);
+              }
+            });
+          }
+        }
+
+        function renderSamples() {
+          var grid = document.getElementById('samplesGrid');
+          grid.innerHTML = SAMPLE_WORRIES.map(function (s, idx) {
+            return '<button type="button" class="sample-btn" data-sample-idx="' + idx + '">' + esc(s) + '</button>';
+          }).join('');
+          var btns = grid.querySelectorAll('button');
+          for (var i = 0; i < btns.length; i++) {
+            btns[i].addEventListener('click', function () {
+              var sample = SAMPLE_WORRIES[Number(this.getAttribute('data-sample-idx'))];
+              state.worryInput = sample;
+              document.getElementById('worryTextarea').value = sample;
+              runPrescription(sample, state.preferredTone);
+            });
+          }
+        }
+
+        function renderHistory() {
+          var box = document.getElementById('historyContainer');
+          var list = document.getElementById('historyList');
+          if (!state.historyList.length) {
+            box.classList.add('hidden');
+            return;
+          }
+          box.classList.remove('hidden');
+          list.innerHTML = state.historyList.map(function (item, idx) {
+            return '<li><button type="button" class="history-item-btn" data-hidx="' + idx + '"><span class="history-text">' + esc(item.worry) + '</span><span class="history-date tabular-nums">' + esc(item.createdAt) + '</span></button></li>';
+          }).join('');
+          var btns = list.querySelectorAll('button');
+          for (var i = 0; i < btns.length; i++) {
+            btns[i].addEventListener('click', function () {
+              var h = state.historyList[Number(this.getAttribute('data-hidx'))];
+              if (!h) return;
+              state.worryInput = h.worry;
+              document.getElementById('worryTextarea').value = h.worry;
+              runPrescription(h.worry, state.preferredTone);
+            });
+          }
+        }
+
+        function renderRecommendation() {
+          var sec = document.getElementById('resultSection');
+          if (!state.recommendation) {
+            sec.classList.add('hidden');
+            sec.innerHTML = '';
+            return;
+          }
+          sec.classList.remove('hidden');
+          var rec = state.recommendation;
+          var p = rec.primary;
+          var pq = p.quote;
+          var pSaved = state.savedIds.indexOf(pq.id) !== -1;
+
+          var compHtml = rec.complementary.map(function (item, idx) {
+            var q = item.quote;
+            var isSaved = state.savedIds.indexOf(q.id) !== -1;
+            return (
+              '<article class="quote-card">' +
+                '<div>' +
+                  '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:0.75rem;">' +
+                    '<span class="meta-accent tabular-nums">0' + (idx + 2) + '. ' + esc(q.form) + ' · ' + esc(q.category) + '</span>' +
+                    '<span class="meta-muted">' + esc(q.tone) + '</span>' +
+                  '</div>' +
+                  '<blockquote class="quote-text-sm">“' + esc(q.text) + '”</blockquote>' +
+                  '<p class="meta-muted" style="font-weight:500;">— ' + esc(q.author) + ' · ' + esc(q.origin) + '</p>' +
+                  '<p class="card-divider" style="font-size:0.875rem;color:#57534E;line-height:1.65;margin:14px 0 0;word-break:keep-all;">' + esc(item.connectionReason) + '</p>' +
+                '</div>' +
+                '<div class="card-divider card-actions">' +
+                  '<div style="display:flex;align-items:center;gap:14px;">' +
+                    '<button type="button" class="btn-ghost-link" data-action="detail" data-qid="' + esc(q.id) + '">해설 보기</button>' +
+                    '<button type="button" class="btn-ghost-muted" data-action="copy" data-qid="' + esc(q.id) + '">복사</button>' +
+                  '</div>' +
+                  '<button type="button" class="btn-save-pill ' + (isSaved ? 'saved' : 'unsaved') + '" data-action="save" data-qid="' + esc(q.id) + '">' + (isSaved ? '✓ 담김' : '저장') + '</button>' +
+                '</div>' +
+              '</article>'
+            );
+          }).join('');
+
+          sec.innerHTML =
+            '<div class="result-header">' +
+              '<div style="max-width:672px;">' +
+                '<p class="meta-accent">' + esc(rec.detectedThemes.join(' · ')) + ' · ' + esc(rec.detectedTone) + '의 시선</p>' +
+                '<h2 class="result-title">' + esc(rec.summaryLine) + '</h2>' +
+              '</div>' +
+              '<div style="display:flex;align-items:center;gap:10px;flex-shrink:0;">' +
+                '<button type="button" class="btn-secondary" id="shareRecBtn">추천 공유</button>' +
+                '<button type="button" class="btn-secondary" id="resetRecBtn">다시 적기</button>' +
+              '</div>' +
+            '</div>' +
+
+            '<article class="card card-lg" style="margin-bottom:40px;">' +
+              '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">' +
+                '<p class="meta-accent">01. 지금 가장 깊이 닿는 한 문장</p>' +
+                '<p class="meta-muted">' + esc(pq.form) + ' · ' + esc(pq.category) + ' · ' + esc(pq.theme) + '</p>' +
+              '</div>' +
+              '<blockquote class="lead-quote">“' + esc(pq.text) + '”</blockquote>' +
+              '<div class="author-row">' +
+                '<p style="font-size:1rem;font-weight:600;margin:0;">— ' + esc(pq.author) + '</p>' +
+                '<p style="font-size:0.875rem;color:var(--subtle);margin:0;">' + esc(pq.origin) + '</p>' +
+              '</div>' +
+              '<div class="reason-grid">' +
+                '<div>' +
+                  '<h3 class="section-sublabel">지금의 고민과 만나는 지점</h3>' +
+                  '<p style="font-size:0.95rem;color:#44403C;line-height:1.75;margin:0;word-break:keep-all;">' + esc(p.connectionReason) + '</p>' +
+                '</div>' +
+                '<div class="reflection-box">' +
+                  '<p class="meta-accent" style="margin-bottom:6px;">문장 끝에 머무는 질문</p>' +
+                  '<p style="font-size:0.875rem;color:#44403C;line-height:1.62;margin:0;word-break:keep-all;">' + esc(pq.reflectionPrompt) + '</p>' +
+                '</div>' +
+              '</div>' +
+              '<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;">' +
+                '<button type="button" class="' + (pSaved ? 'btn-primary' : 'btn-secondary') + '" style="min-height:44px;padding:10px 20px;border-radius:12px;" data-action="save" data-qid="' + esc(pq.id) + '">' + (pSaved ? '✓ 문장집에 담김' : '내 문장집에 저장') + '</button>' +
+                '<button type="button" class="btn-secondary" style="min-height:44px;padding:10px 18px;border-radius:12px;" data-action="copy" data-qid="' + esc(pq.id) + '">문장 복사</button>' +
+              '</div>' +
+            '</article>' +
+
+            '<div>' +
+              '<h3 class="font-editorial" style="font-size:1.35rem;font-weight:600;margin:0 0 6px;">다른 분야의 시선으로 이어 읽는 문장들</h3>' +
+              '<p style="font-size:0.875rem;color:var(--subtle);margin:0 0 20px;">고전, 철학, 경제, 과학, 속담 등 서로 다른 분야에서 골라낸 네 개의 문장입니다.</p>' +
+              '<div class="cards-grid-2">' + compHtml + '</div>' +
+            '</div>';
+
+          document.getElementById('shareRecBtn').addEventListener('click', function () {
+            var body = [
+              '[오늘의 잠언 · 고민 맞춤 문장 처방]',
+              '고민: "' + state.submittedWorry + '"',
+              '',
+              '01. “' + pq.text + '” — ' + pq.author,
+              '02. “' + rec.complementary[0].quote.text + '” — ' + rec.complementary[0].quote.author,
+              '03. “' + rec.complementary[1].quote.text + '” — ' + rec.complementary[1].quote.author
+            ].join('\n');
+            copyText(body, '추천 문장들을 클립보드에 복사했습니다.');
+          });
+
+          document.getElementById('resetRecBtn').addEventListener('click', resetWorry);
+          bindQuoteCardActions(sec);
+        }
+
+        function renderArchiveFilters() {
+          function buildTray(elId, options, currentVal, onSelect) {
+            var el = document.getElementById(elId);
+            el.innerHTML = options.map(function (opt) {
+              var active = currentVal === opt;
+              return '<button type="button" class="seg-btn ' + (active ? 'active' : '') + '" data-val="' + esc(opt) + '">' + esc(opt) + '</button>';
+            }).join('');
+            var btns = el.querySelectorAll('button');
+            for (var i = 0; i < btns.length; i++) {
+              btns[i].addEventListener('click', function () {
+                onSelect(this.getAttribute('data-val'));
+              });
+            }
+          }
+
+          buildTray('categoryFilterTray', CATEGORY_FILTERS, state.archiveCategory, function (val) {
+            state.archiveCategory = val;
+            renderArchive();
+          });
+          buildTray('formFilterTray', FORM_FILTERS, state.archiveForm, function (val) {
+            state.archiveForm = val;
+            renderArchive();
+          });
+          buildTray('themeFilterTray', THEME_FILTERS, state.archiveTheme, function (val) {
+            state.archiveTheme = val;
+            renderArchive();
+          });
+        }
+
+        function renderArchive() {
+          renderArchiveFilters();
+          var q = state.archiveQuery.trim().toLowerCase();
+          var filtered = QUOTES.filter(function (item) {
+            if (state.archiveCategory !== '전체' && item.category !== state.archiveCategory) return false;
+            if (state.archiveForm !== '전체' && item.form !== state.archiveForm) return false;
+            if (state.archiveTheme !== '전체' && item.theme !== state.archiveTheme) return false;
+            if (!q) return true;
+            if (item.text.toLowerCase().indexOf(q) !== -1) return true;
+            if (item.author.toLowerCase().indexOf(q) !== -1) return true;
+            if (item.origin.toLowerCase().indexOf(q) !== -1) return true;
+            if (item.commentary.toLowerCase().indexOf(q) !== -1) return true;
+            return item.keywords.some(function (kw) { return kw.indexOf(q) !== -1; });
+          });
+
+          document.getElementById('archiveCountLabel').textContent = '사유의 아카이브 · 총 ' + QUOTES.length + '선 (현재 ' + filtered.length + '개 표시)';
+          var grid = document.getElementById('archiveGrid');
+          var empty = document.getElementById('archiveEmpty');
+
+          if (filtered.length === 0) {
+            grid.classList.add('hidden');
+            empty.classList.remove('hidden');
+            return;
+          }
+
+          empty.classList.add('hidden');
+          grid.classList.remove('hidden');
+          grid.innerHTML = filtered.map(function (item) {
+            var isSaved = state.savedIds.indexOf(item.id) !== -1;
+            return (
+              '<article class="quote-card">' +
+                '<div>' +
+                  '<p class="meta-accent" style="margin-bottom:10px;">' + esc(item.form) + ' · ' + esc(item.category) + ' · ' + esc(item.theme) + '</p>' +
+                  '<blockquote class="quote-text-sm" style="margin:0 0 12px;">“' + esc(item.text) + '”</blockquote>' +
+                  '<p class="meta-muted">— ' + esc(item.author) + ' · ' + esc(item.origin) + '</p>' +
+                '</div>' +
+                '<div class="card-divider card-actions">' +
+                  '<div style="display:flex;align-items:center;gap:12px;">' +
+                    '<button type="button" class="btn-ghost-link" data-action="detail" data-qid="' + esc(item.id) + '">해설</button>' +
+                    '<button type="button" class="btn-ghost-muted" data-action="copy" data-qid="' + esc(item.id) + '">복사</button>' +
+                  '</div>' +
+                  '<button type="button" class="btn-save-pill ' + (isSaved ? 'saved' : 'unsaved') + '" data-action="save" data-qid="' + esc(item.id) + '">' + (isSaved ? '✓ 담김' : '저장') + '</button>' +
+                '</div>' +
+              '</article>'
+            );
+          }).join('');
+
+          bindQuoteCardActions(grid);
+        }
+
+        function renderSaved() {
+          var savedQuotes = state.savedIds.map(findQuoteById).filter(Boolean);
+          document.getElementById('savedCountLabel').textContent = '나의 문장집 · ' + savedQuotes.length + '개 보관 중';
+          var copyAllBtn = document.getElementById('copyAllSavedBtn');
+          var grid = document.getElementById('savedGrid');
+          var empty = document.getElementById('savedEmpty');
+
+          copyAllBtn.classList.toggle('hidden', savedQuotes.length === 0);
+
+          if (savedQuotes.length === 0) {
+            grid.classList.add('hidden');
+            empty.classList.remove('hidden');
+            return;
+          }
+
+          empty.classList.add('hidden');
+          grid.classList.remove('hidden');
+          grid.innerHTML = savedQuotes.map(function (item) {
+            return (
+              '<article class="quote-card">' +
+                '<div>' +
+                  '<p class="meta-accent" style="margin-bottom:10px;">' + esc(item.form) + ' · ' + esc(item.category) + ' · ' + esc(item.theme) + '</p>' +
+                  '<blockquote class="quote-text-sm" style="margin:0 0 12px;">“' + esc(item.text) + '”</blockquote>' +
+                  '<p class="meta-muted">— ' + esc(item.author) + ' · ' + esc(item.origin) + '</p>' +
+                '</div>' +
+                '<div class="card-divider card-actions">' +
+                  '<div style="display:flex;align-items:center;gap:14px;">' +
+                    '<button type="button" class="btn-ghost-link" data-action="detail" data-qid="' + esc(item.id) + '">해설과 질문 보기</button>' +
+                    '<button type="button" class="btn-ghost-muted" data-action="copy" data-qid="' + esc(item.id) + '">복사</button>' +
+                  '</div>' +
+                  '<button type="button" class="btn-save-pill unsaved" data-action="save" data-qid="' + esc(item.id) + '">문장집에서 빼기</button>' +
+                '</div>' +
+              '</article>'
+            );
+          }).join('');
+
+          bindQuoteCardActions(grid);
+        }
+
+        function renderModal() {
+          var backdrop = document.getElementById('quoteModal');
+          var panel = document.getElementById('modalPanel');
+          if (!state.selectedQuoteId) {
+            backdrop.classList.add('hidden');
+            panel.innerHTML = '';
+            return;
+          }
+          var q = findQuoteById(state.selectedQuoteId);
+          if (!q) {
+            backdrop.classList.add('hidden');
+            return;
+          }
+          var isSaved = state.savedIds.indexOf(q.id) !== -1;
+          backdrop.classList.remove('hidden');
+          panel.innerHTML =
+            '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;">' +
+              '<div>' +
+                '<p class="meta-accent" style="margin-bottom:4px;">' + esc(q.form) + ' · ' + esc(q.category) + ' · ' + esc(q.theme) + '</p>' +
+                '<h2 id="modalAuthor" class="font-editorial" style="font-size:1.5rem;font-weight:600;margin:0 0 4px;">' + esc(q.author) + '</h2>' +
+                '<p class="meta-muted">' + esc(q.origin) + '</p>' +
+              '</div>' +
+              '<button type="button" id="modalCloseTopBtn" class="btn-secondary" style="min-width:40px;padding:8px 12px;" aria-label="닫기">✕</button>' +
+            '</div>' +
+            '<blockquote class="lead-quote" style="font-size:1.35rem;padding:22px 0;margin:20px 0;">“' + esc(q.text) + '”</blockquote>' +
+            '<div style="margin-bottom:20px;">' +
+              '<h3 class="section-sublabel">문장의 맥락과 의미</h3>' +
+              '<p style="font-size:0.95rem;color:#44403C;line-height:1.75;margin:0;word-break:keep-all;">' + esc(q.commentary) + '</p>' +
+            '</div>' +
+            '<div class="reflection-box" style="margin-bottom:24px;">' +
+              '<p class="meta-accent" style="margin-bottom:6px;">스스로에게 묻는 질문</p>' +
+              '<p style="font-size:0.875rem;color:#44403C;line-height:1.65;margin:0;word-break:keep-all;">' + esc(q.reflectionPrompt) + '</p>' +
+            '</div>' +
+            '<div style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;">' +
+              '<button type="button" class="btn-secondary" data-action="copy" data-qid="' + esc(q.id) + '">복사</button>' +
+              '<button type="button" class="' + (isSaved ? 'btn-primary' : 'btn-secondary') + '" data-action="save" data-qid="' + esc(q.id) + '">' + (isSaved ? '✓ 문장집에 담김' : '내 문장집에 저장') + '</button>' +
+              '<button type="button" id="modalCloseBottomBtn" class="btn-secondary" style="background:var(--stone-100);border-color:transparent;">닫기</button>' +
+            '</div>';
+
+          document.getElementById('modalCloseTopBtn').addEventListener('click', closeModal);
+          document.getElementById('modalCloseBottomBtn').addEventListener('click', closeModal);
+          bindQuoteCardActions(panel);
+        }
+
+        function closeModal() {
+          state.selectedQuoteId = null;
+          renderModal();
+        }
+
+        function bindQuoteCardActions(root) {
+          var btns = root.querySelectorAll('[data-action]');
+          for (var i = 0; i < btns.length; i++) {
+            btns[i].addEventListener('click', function () {
+              var action = this.getAttribute('data-action');
+              var qid = this.getAttribute('data-qid');
+              var quote = findQuoteById(qid);
+              if (!quote) return;
+              if (action === 'detail') {
+                state.selectedQuoteId = qid;
+                renderModal();
+              } else if (action === 'copy') {
+                copyText('“' + quote.text + '” — ' + quote.author + ' (' + quote.origin + ')', '문장을 클립보드에 복사했습니다.');
+              } else if (action === 'save') {
+                toggleSave(qid);
+              }
+            });
+          }
+        }
+
+        function resetWorry() {
+          state.worryInput = '';
+          state.submittedWorry = '';
+          state.recommendation = null;
+          state.preferredTone = '전체';
+          document.getElementById('worryTextarea').value = '';
+          switchSection('prescribe');
+          renderAll();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          setTimeout(function () { document.getElementById('worryTextarea').focus(); }, 200);
+        }
+
+        function renderAll() {
+          renderHeaderCounts();
+          renderToneButtons();
+          renderHistory();
+          renderRecommendation();
+          renderArchive();
+          renderSaved();
+          renderModal();
+        }
+
+        // Initial wiring
+        document.getElementById('brandBtn').addEventListener('click', function () {
+          switchSection('prescribe');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        var navBtns = document.querySelectorAll('.nav-btn');
+        for (var n = 0; n < navBtns.length; n++) {
+          navBtns[n].addEventListener('click', function () {
+            switchSection(this.getAttribute('data-section'));
+          });
+        }
+
+        document.getElementById('headerResetBtn').addEventListener('click', resetWorry);
+
+        document.getElementById('worryForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var val = document.getElementById('worryTextarea').value;
+          state.worryInput = val;
+          runPrescription(val, state.preferredTone);
+        });
+
+        document.getElementById('archiveSearch').addEventListener('input', function () {
+          state.archiveQuery = this.value;
+          renderArchive();
+        });
+
+        document.getElementById('resetArchiveFiltersBtn').addEventListener('click', function () {
+          state.archiveCategory = '전체';
+          state.archiveForm = '전체';
+          state.archiveTheme = '전체';
+          state.archiveQuery = '';
+          document.getElementById('archiveSearch').value = '';
+          renderArchive();
+        });
+
+        document.getElementById('copyAllSavedBtn').addEventListener('click', function () {
+          var savedQuotes = state.savedIds.map(findQuoteById).filter(Boolean);
+          if (!savedQuotes.length) return;
+          var txt = savedQuotes.map(function (q, idx) {
+            return (idx + 1) + '. “' + q.text + '” — ' + q.author + ' (' + q.origin + ')';
+          }).join('\n\n');
+          copyText(txt, '저장한 ' + savedQuotes.length + '개 문장을 모두 복사했습니다.');
+        });
+
+        document.getElementById('savedGoPrescribeBtn').addEventListener('click', function () {
+          switchSection('prescribe');
+        });
+        document.getElementById('savedGoArchiveBtn').addEventListener('click', function () {
+          switchSection('archive');
+        });
+
+        document.getElementById('quoteModal').addEventListener('click', function (e) {
+          if (e.target === this) closeModal();
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && state.selectedQuoteId) closeModal();
+        });
+
+        renderSamples();
+        renderAll();
+      })();
+    </script>
+  </body>
+</html>
