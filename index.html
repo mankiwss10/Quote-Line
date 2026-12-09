@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>오늘의 명언 — 고민 맞춤 명언·격언·금언 100선</title>
+    <title>오늘의 잠언 — 고민 맞춤 명언·격언·금언 100선</title>
     <meta name="description" content="지금의 고민을 입력하면 동서양 고전, 경제, 철학, 심리, 문학, 속담 100선에서 맥락에 어울리는 한 문장을 연결해 드립니다." />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
@@ -127,8 +127,6 @@
         font-weight: 600;
         border-bottom-color: var(--accent);
       }
-
-      .nav-count { color: var(--faint); margin-left: 3px; }
 
       .btn-primary {
         min-height: 40px;
@@ -562,32 +560,6 @@
         gap: 10px;
       }
 
-      .btn-save-pill {
-        min-height: 40px;
-        padding: 7px 14px;
-        border-radius: 8px;
-        font-size: 0.75rem;
-        font-weight: 600;
-        white-space: nowrap;
-        flex-shrink: 0;
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-      }
-
-      .btn-save-pill.saved {
-        background: var(--accent);
-        color: #FFFFFF;
-      }
-
-      .btn-save-pill.unsaved {
-        border: 1px solid var(--border);
-        color: #44403C;
-        background: var(--surface);
-      }
-
-      .btn-save-pill.unsaved:hover { background: var(--stone-100); }
-
       /* Archive Filters */
       .section-header {
         display: flex;
@@ -722,9 +694,6 @@
           <nav class="nav" aria-label="주요 메뉴">
             <button type="button" class="nav-btn active" data-section="prescribe">고민 맞춤 문장</button>
             <button type="button" class="nav-btn" data-section="archive">전체 100선</button>
-            <button type="button" class="nav-btn tabular-nums" data-section="saved">
-              저장한 문장 <span class="nav-count" id="savedNavCount">(0)</span>
-            </button>
           </nav>
           <button type="button" id="headerResetBtn" class="btn-primary header-cta">새 고민 쓰기</button>
         </div>
@@ -818,28 +787,6 @@
             <button type="button" id="resetArchiveFiltersBtn" class="btn-secondary">필터 초기화</button>
           </div>
         </section>
-
-        <!-- Section: Saved -->
-        <section id="sectionSaved" class="hidden" aria-label="저장한 문장">
-          <div class="section-header">
-            <div>
-              <p class="kicker tabular-nums" id="savedCountLabel" style="margin-bottom: 8px;">나의 문장집 · 0개 보관 중</p>
-              <h1 class="font-editorial" style="font-size: 1.875rem; font-weight: 600; margin: 0 0 8px;">저장한 문장</h1>
-              <p style="font-size: 0.875rem; color: var(--muted); margin: 0;">마음에 오래 남았던 문장들을 모아두고 필요한 날 꺼내 읽어보세요.</p>
-            </div>
-            <button type="button" id="copyAllSavedBtn" class="btn-secondary hidden">저장한 문장 전체 복사</button>
-          </div>
-
-          <div id="savedGrid" class="cards-grid-2"></div>
-          <div id="savedEmpty" class="card" style="padding: 48px; text-align: center;">
-            <p class="font-editorial" style="font-size: 1.25rem; margin: 0 0 8px;">아직 문장집에 담긴 문장이 없습니다.</p>
-            <p style="font-size: 0.875rem; color: var(--subtle); margin: 0 0 20px;">고민을 입력해 문장을 추천받거나 전체 100선에서 마음에 드는 문장을 저장해 보세요.</p>
-            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
-              <button type="button" id="savedGoPrescribeBtn" class="btn-primary">고민 적고 문장 받기</button>
-              <button type="button" id="savedGoArchiveBtn" class="btn-secondary">전체 100선 둘러보기</button>
-            </div>
-          </div>
-        </section>
       </main>
 
       <footer>
@@ -864,7 +811,6 @@
         var THEME_SIGNALS = [{"theme":"진로·일","label":"일과 방향성, 소진","patterns":["회사","직장","퇴사","이직","취업","면접","상사","업무","일","커리어","진로","번아웃","야근","성과","공부","시험","집중","습관","미루","무기력","슬럼프","창업","사업","리더","도전","적성"]},{"theme":"관계·외로움","label":"관계의 거리와 외로움","patterns":["사람","인간관계","관계","친구","눈치","거절","미움","갈등","서운","외로","외롭","혼자","고독","대화","소통","동료","소외","오해","다정","말실수","경계"]},{"theme":"마음·자존감","label":"불안한 마음과 자기 확신","patterns":["자존감","자신감","비교","열등감","자책","불안","걱정","우울","초조","완벽","실수","작아지","초라","예민","상처","마음","잠","새벽","두려","분노","화","부끄럼"]},{"theme":"선택·의미","label":"선택의 기로와 삶의 의미","patterns":["선택","결정","후회","방황","의미","공허","인생","삶","미래","막막","늦었","망설","혼란","포기","가치","꿈","방향","우주","자유","본질","질문"]},{"theme":"돈·현실","label":"경제적 고민과 현실의 무게","patterns":["돈","월급","경제","빚","투자","주식","부동산","집","생활비","가난","부자","재테크","노후","창업","현실","손실","금리","물가","소비","저축","종잣돈"]},{"theme":"사랑·가족","label":"사랑과 가족의 온기","patterns":["사랑","연애","이별","헤어","결혼","배우자","연인","가족","부모","엄마","아빠","아버지","어머니","명절","그리움","가정"]}];
         var TONE_SIGNALS = {"위로":["지쳤","힘들","울고","눈물","외로","외롭","우울","상처","이별","헤어","아프","슬프","따뜻","위로","쉬고","번아웃"],"전환":["왜","눈치","비교","후회","의미","혼란","막막","고민","모르겠","생각","완벽","자유","관점","철학","고전"],"실천":["어떻게","방법","습관","미루","시작","실행","집중","이직","준비","관리","바꾸","계획","극복","저축","투자","공부"]};
         var CATEGORY_HINTS = [{"category":"동서양 고전","hints":["고전","논어","노자","장자","스토아","옛날"]},{"category":"경제·일·리더십","hints":["경제","투자","주식","돈","경영","리더","사업"]},{"category":"과학·지성","hints":["과학","우주","데이터","사실","진화","호기심"]},{"category":"속담·전통 격언","hints":["속담","격언","탈무드","옛말"]}];
-        var INITIAL_SAVED = [];
         var INITIAL_HISTORY = [{"worry":"어떻게 살아야 할까요?","primaryQuoteId":"q059","createdAt":"12월 8일"}];
 
         var SAMPLE_WORRIES = [
@@ -886,7 +832,6 @@
           { value: '실천', label: '실천의 용기' }
         ];
 
-        var STORAGE_SAVED_KEY = 'daily-maxim-saved-quotes-v1';
         var STORAGE_HISTORY_KEY = 'daily-maxim-worry-history-v1';
 
         function loadStorage(key, fallback) {
@@ -914,7 +859,6 @@
           archiveTheme: '전체',
           archiveQuery: '',
           selectedQuoteId: null,
-          savedIds: loadStorage(STORAGE_SAVED_KEY, INITIAL_SAVED),
           historyList: loadStorage(STORAGE_HISTORY_KEY, INITIAL_HISTORY)
         };
 
@@ -1113,24 +1057,10 @@
           }
         }
 
-        function toggleSave(id) {
-          var idx = state.savedIds.indexOf(id);
-          if (idx !== -1) {
-            state.savedIds = state.savedIds.filter(function (x) { return x !== id; });
-            showToast('문장집에서 해당 문장을 뺐습니다.');
-          } else {
-            state.savedIds = [id].concat(state.savedIds);
-            showToast('내 문장집에 저장했습니다.');
-          }
-          saveStorage(STORAGE_SAVED_KEY, state.savedIds);
-          renderAll();
-        }
-
         function switchSection(sec) {
           state.section = sec;
           document.getElementById('sectionPrescribe').classList.toggle('hidden', sec !== 'prescribe');
           document.getElementById('sectionArchive').classList.toggle('hidden', sec !== 'archive');
-          document.getElementById('sectionSaved').classList.toggle('hidden', sec !== 'saved');
 
           var navBtns = document.querySelectorAll('.nav-btn');
           for (var i = 0; i < navBtns.length; i++) {
@@ -1168,7 +1098,6 @@
         }
 
         function renderHeaderCounts() {
-          document.getElementById('savedNavCount').textContent = '(' + state.savedIds.length + ')';
           document.getElementById('heroCountText').textContent = '명언 · 격언 · 금언 · 잠언 · 속담 ' + QUOTES.length + '선';
           document.getElementById('footerCountText').textContent = '총 ' + QUOTES.length + '개의 금언·격언·잠언·명언·속담 수록';
         }
@@ -1242,11 +1171,9 @@
           var rec = state.recommendation;
           var p = rec.primary;
           var pq = p.quote;
-          var pSaved = state.savedIds.indexOf(pq.id) !== -1;
 
           var compHtml = rec.complementary.map(function (item, idx) {
             var q = item.quote;
-            var isSaved = state.savedIds.indexOf(q.id) !== -1;
             return (
               '<article class="quote-card">' +
                 '<div>' +
@@ -1259,11 +1186,8 @@
                   '<p class="card-divider" style="font-size:0.875rem;color:#57534E;line-height:1.65;margin:14px 0 0;word-break:keep-all;">' + esc(item.connectionReason) + '</p>' +
                 '</div>' +
                 '<div class="card-divider card-actions">' +
-                  '<div style="display:flex;align-items:center;gap:14px;">' +
-                    '<button type="button" class="btn-ghost-link" data-action="detail" data-qid="' + esc(q.id) + '">해설 보기</button>' +
-                    '<button type="button" class="btn-ghost-muted" data-action="copy" data-qid="' + esc(q.id) + '">복사</button>' +
-                  '</div>' +
-                  '<button type="button" class="btn-save-pill ' + (isSaved ? 'saved' : 'unsaved') + '" data-action="save" data-qid="' + esc(q.id) + '">' + (isSaved ? '✓ 담김' : '저장') + '</button>' +
+                  '<button type="button" class="btn-ghost-link" data-action="detail" data-qid="' + esc(q.id) + '">해설 보기</button>' +
+                  '<button type="button" class="btn-ghost-muted" data-action="copy" data-qid="' + esc(q.id) + '">복사</button>' +
                 '</div>' +
               '</article>'
             );
@@ -1302,7 +1226,6 @@
                 '</div>' +
               '</div>' +
               '<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;">' +
-                '<button type="button" class="' + (pSaved ? 'btn-primary' : 'btn-secondary') + '" style="min-height:44px;padding:10px 20px;border-radius:12px;" data-action="save" data-qid="' + esc(pq.id) + '">' + (pSaved ? '✓ 문장집에 담김' : '내 문장집에 저장') + '</button>' +
                 '<button type="button" class="btn-secondary" style="min-height:44px;padding:10px 18px;border-radius:12px;" data-action="copy" data-qid="' + esc(pq.id) + '">문장 복사</button>' +
               '</div>' +
             '</article>' +
@@ -1386,7 +1309,6 @@
           empty.classList.add('hidden');
           grid.classList.remove('hidden');
           grid.innerHTML = filtered.map(function (item) {
-            var isSaved = state.savedIds.indexOf(item.id) !== -1;
             return (
               '<article class="quote-card">' +
                 '<div>' +
@@ -1395,50 +1317,8 @@
                   '<p class="meta-muted">— ' + esc(item.author) + ' · ' + esc(item.origin) + '</p>' +
                 '</div>' +
                 '<div class="card-divider card-actions">' +
-                  '<div style="display:flex;align-items:center;gap:12px;">' +
-                    '<button type="button" class="btn-ghost-link" data-action="detail" data-qid="' + esc(item.id) + '">해설</button>' +
-                    '<button type="button" class="btn-ghost-muted" data-action="copy" data-qid="' + esc(item.id) + '">복사</button>' +
-                  '</div>' +
-                  '<button type="button" class="btn-save-pill ' + (isSaved ? 'saved' : 'unsaved') + '" data-action="save" data-qid="' + esc(item.id) + '">' + (isSaved ? '✓ 담김' : '저장') + '</button>' +
-                '</div>' +
-              '</article>'
-            );
-          }).join('');
-
-          bindQuoteCardActions(grid);
-        }
-
-        function renderSaved() {
-          var savedQuotes = state.savedIds.map(findQuoteById).filter(Boolean);
-          document.getElementById('savedCountLabel').textContent = '나의 문장집 · ' + savedQuotes.length + '개 보관 중';
-          var copyAllBtn = document.getElementById('copyAllSavedBtn');
-          var grid = document.getElementById('savedGrid');
-          var empty = document.getElementById('savedEmpty');
-
-          copyAllBtn.classList.toggle('hidden', savedQuotes.length === 0);
-
-          if (savedQuotes.length === 0) {
-            grid.classList.add('hidden');
-            empty.classList.remove('hidden');
-            return;
-          }
-
-          empty.classList.add('hidden');
-          grid.classList.remove('hidden');
-          grid.innerHTML = savedQuotes.map(function (item) {
-            return (
-              '<article class="quote-card">' +
-                '<div>' +
-                  '<p class="meta-accent" style="margin-bottom:10px;">' + esc(item.form) + ' · ' + esc(item.category) + ' · ' + esc(item.theme) + '</p>' +
-                  '<blockquote class="quote-text-sm" style="margin:0 0 12px;">“' + esc(item.text) + '”</blockquote>' +
-                  '<p class="meta-muted">— ' + esc(item.author) + ' · ' + esc(item.origin) + '</p>' +
-                '</div>' +
-                '<div class="card-divider card-actions">' +
-                  '<div style="display:flex;align-items:center;gap:14px;">' +
-                    '<button type="button" class="btn-ghost-link" data-action="detail" data-qid="' + esc(item.id) + '">해설과 질문 보기</button>' +
-                    '<button type="button" class="btn-ghost-muted" data-action="copy" data-qid="' + esc(item.id) + '">복사</button>' +
-                  '</div>' +
-                  '<button type="button" class="btn-save-pill unsaved" data-action="save" data-qid="' + esc(item.id) + '">문장집에서 빼기</button>' +
+                  '<button type="button" class="btn-ghost-link" data-action="detail" data-qid="' + esc(item.id) + '">해설</button>' +
+                  '<button type="button" class="btn-ghost-muted" data-action="copy" data-qid="' + esc(item.id) + '">복사</button>' +
                 '</div>' +
               '</article>'
             );
@@ -1460,7 +1340,6 @@
             backdrop.classList.add('hidden');
             return;
           }
-          var isSaved = state.savedIds.indexOf(q.id) !== -1;
           backdrop.classList.remove('hidden');
           panel.innerHTML =
             '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;">' +
@@ -1482,7 +1361,6 @@
             '</div>' +
             '<div style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;">' +
               '<button type="button" class="btn-secondary" data-action="copy" data-qid="' + esc(q.id) + '">복사</button>' +
-              '<button type="button" class="' + (isSaved ? 'btn-primary' : 'btn-secondary') + '" data-action="save" data-qid="' + esc(q.id) + '">' + (isSaved ? '✓ 문장집에 담김' : '내 문장집에 저장') + '</button>' +
               '<button type="button" id="modalCloseBottomBtn" class="btn-secondary" style="background:var(--stone-100);border-color:transparent;">닫기</button>' +
             '</div>';
 
@@ -1509,8 +1387,6 @@
                 renderModal();
               } else if (action === 'copy') {
                 copyText('“' + quote.text + '” — ' + quote.author + ' (' + quote.origin + ')', '문장을 클립보드에 복사했습니다.');
-              } else if (action === 'save') {
-                toggleSave(qid);
               }
             });
           }
@@ -1534,7 +1410,6 @@
           renderHistory();
           renderRecommendation();
           renderArchive();
-          renderSaved();
           renderModal();
         }
 
@@ -1572,22 +1447,6 @@
           state.archiveQuery = '';
           document.getElementById('archiveSearch').value = '';
           renderArchive();
-        });
-
-        document.getElementById('copyAllSavedBtn').addEventListener('click', function () {
-          var savedQuotes = state.savedIds.map(findQuoteById).filter(Boolean);
-          if (!savedQuotes.length) return;
-          var txt = savedQuotes.map(function (q, idx) {
-            return (idx + 1) + '. “' + q.text + '” — ' + q.author + ' (' + q.origin + ')';
-          }).join('\n\n');
-          copyText(txt, '저장한 ' + savedQuotes.length + '개 문장을 모두 복사했습니다.');
-        });
-
-        document.getElementById('savedGoPrescribeBtn').addEventListener('click', function () {
-          switchSection('prescribe');
-        });
-        document.getElementById('savedGoArchiveBtn').addEventListener('click', function () {
-          switchSection('archive');
         });
 
         document.getElementById('quoteModal').addEventListener('click', function (e) {
